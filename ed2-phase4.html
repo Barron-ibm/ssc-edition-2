@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SS&amp;C Account Newsletter | Named Contacts | Phase 4 | Dec 14, 2026 | Edition 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f0f2f5;--card:#fff;--surface:#f4f6f9;--border:#dde1e9;--text:#161616;--muted:#525252;--accent:#0f62fe;--navy:#0f1c3a;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans',-apple-system,sans-serif;font-size:14px;line-height:1.6;background:var(--bg);color:var(--text)}
+a{text-decoration:none;color:var(--accent)}
+.banner{background:#0a1628;border-bottom:2px solid var(--accent);padding:7px 24px;display:flex;gap:10px;align-items:center}
+.banner b{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#a8c8ff;background:var(--accent);padding:3px 9px;border-radius:2px}
+.banner span{font-size:11px;color:#8fb0e0}
+.wrap{max-width:1180px;margin:0 auto;padding:24px}
+.hero{background:var(--card);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:4px;padding:22px 26px;margin-bottom:18px}
+.hero h1{font-size:22px;font-weight:900;color:var(--navy);letter-spacing:-.3px}
+.hero p{color:var(--muted);margin-top:6px;font-size:13px}
+.stats{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.st{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:8px 14px}
+.st b{display:block;font-size:20px;font-weight:900;color:var(--navy);line-height:1.1}
+.st span{font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.caveat{background:#fff8e6;border:1px solid #f1c21b;border-left:4px solid #f1c21b;border-radius:3px;padding:12px 16px;font-size:12.5px;color:#4a3b00;margin-bottom:18px}
+.caveat strong{color:#241c00}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.jump a{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:var(--card);border:1px solid var(--border);padding:5px 10px;border-radius:20px;color:var(--navy)}
+.jump a:hover{border-color:var(--accent);color:var(--accent)}
+.acct{background:var(--card);border:1px solid var(--border);border-radius:4px;margin-bottom:16px;overflow:hidden}
+.acct-h{padding:16px 22px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-start;gap:14px;background:var(--surface)}
+.acct-h h2{font-size:17px;font-weight:900;color:var(--navy);display:inline;margin-left:8px}
+.hook{font-size:12px;color:var(--muted);margin-top:4px}
+.cnt{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;color:var(--muted);white-space:nowrap}
+.tier{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border-radius:2px}
+.t-update{background:#fff1f1;color:#a2191f;border:1px solid #ffb3b8}
+.t-in{background:#fff2e8;color:#8a3800;border:1px solid #ffd9be}
+.t-not{background:#edf5ff;color:#0043ce;border:1px solid #bfd9ff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;padding:16px 22px 20px}
+.ct{border:1px solid var(--border);border-left:4px solid var(--border);border-radius:3px;padding:12px 14px;display:flex;flex-direction:column;gap:7px;background:#fff}
+.ct.executive{border-left-color:var(--navy)}
+.ct.practitioner{border-left-color:var(--accent)}
+.ct-top{display:flex;justify-content:space-between;gap:10px}
+.ct-name{font-size:14px;font-weight:700;color:var(--navy)}
+.ct-title{font-size:12px;color:var(--muted);line-height:1.4}
+.score{font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:700;color:var(--navy);background:var(--surface);border:1px solid var(--border);border-radius:3px;height:30px;min-width:38px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.tg{font-family:'IBM Plex Mono',monospace;font-size:8.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;padding:2px 7px;border-radius:2px;background:var(--surface);color:var(--muted);border:1px solid var(--border)}
+.b-executive{background:var(--navy);color:#fff;border-color:var(--navy)}
+.b-practitioner{background:var(--accent);color:#fff;border-color:var(--accent)}
+.b-update{background:#da1e28;color:#fff;border-color:#da1e28}
+.b-warm{background:#ff832b;color:#fff;border-color:#ff832b}
+.b-cold{background:#8d8d8d;color:#fff;border-color:#8d8d8d}
+.why{font-size:12.5px;line-height:1.55}
+.ct-foot{margin-top:auto;padding-top:4px}
+.li{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#fff;background:var(--accent);padding:5px 11px;border-radius:3px;display:inline-block}
+.li:hover{background:#0043ce}
+h3.sec{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:26px 0 8px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--border);font-size:12.5px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--surface);font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.foot{margin:26px 0 8px;text-align:center;font-size:11px;color:var(--muted)}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+</style>
+<style id="nav-unify">
+.topnav{position:sticky;top:0;z-index:400;box-sizing:border-box;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);border-top:3px solid #0F62FE;border-bottom:1px solid #DDE1EC;height:48px;padding:0 24px;gap:16px;display:flex;align-items:center;justify-content:space-between;}
+.topnav .tn-left{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.topnav .tn-ibm{font-family:'IBM Plex Sans',-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:20px;font-weight:700;color:#0F62FE;letter-spacing:-.5px;}
+.topnav .tn-div{width:1px;height:18px;background:#C8CEDD;}
+.topnav .tn-title{font-family:'IBM Plex Sans',-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#6B779A;}
+.topnav .tn-badge{font-family:'IBM Plex Sans',-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:#0F62FE;color:#fff;padding:2px 10px;border-radius:20px;}
+.topnav .tn-links{display:flex;align-items:center;gap:0;overflow-x:auto;scrollbar-width:none;min-width:0;}
+.topnav .tn-links::-webkit-scrollbar{display:none;}
+.topnav .tn-links a{font-family:'IBM Plex Sans',-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:9.5px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:#6B779A;padding:6px 8px;border-bottom:2px solid transparent;white-space:nowrap;text-decoration:none;transition:color .12s;}
+.topnav .tn-links a:hover{color:#0043CE;text-decoration:none;}
+.topnav .tn-links a.active{color:#0F62FE;border-bottom-color:#0F62FE;background:rgba(15,98,254,.08);}
+.topnav .tn-sep{color:#C8CEDD;padding:0 1px;user-select:none;}
+.topnav .tn-right{display:none;}
+@media(max-width:1100px){.topnav{padding:0 14px;}.topnav .tn-title{display:none;}}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="tn-left">
+    <span class="tn-ibm">IBM</span>
+    <span class="tn-div"></span>
+    <span class="tn-title">SS&amp;C Account Newsletter</span>
+    <span class="tn-badge">Edition 2</span>
+  </div>
+  <div class="tn-links">
+    <a href="ssc-technologies-account-newsletter-2026-12-14.html">One-Pager</a>
+    <span class="tn-sep">·</span>
+    <a href="ed2-phase1.html">Phase 1 · Radar</a>
+    <span class="tn-sep">·</span>
+    <a href="ed2-phase2.html">Phase 2 · Intel</a>
+    <span class="tn-sep">·</span>
+    <a href="ed2-phase2.html#timeline">Timeline</a>
+    <span class="tn-sep">·</span>
+    <a href="ed2-phase3.html">Phase 3 · Accounts</a>
+    <span class="tn-sep">·</span>
+    <a href="ed2-phase4.html" class="active">Phase 4 · Contacts</a>
+  </div>
+  <div class="tn-right">Dec 14, 2026 · Standalone account</div>
+</nav>
+<div class="banner"><b>Edition 2</b><span>Phase 4 — Named Contacts · SS&amp;C Technologies · 21 new contacts read live Dec 14, 2026 · 21 carried from the Nov 23 read · page 1 only per search · grouped by CRM status</span></div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>Named Contacts</h1>
+    <p>People at SS&amp;C Technologies (Sales Navigator company ID 7684) who fit an IBM AI governance, data lineage or infrastructure conversation. Phases 1–3 stay position-only; named profiles live here.</p>
+    <div class="stats">
+      <div class="st"><b>42</b><span>Contacts listed</span></div>
+      <div class="st"><b>21</b><span>New, read Dec 14</span></div>
+      <div class="st"><b>6 / 14 / 22</b><span>Update CRM / In CRM / Not in CRM</span></div>
+      <div class="st"><b>2</b><span>2nd degree (rest 3rd)</span></div>
+      <div class="st"><b>0</b><span>Hot paths</span></div>
+    </div>
+  </div>
+
+  <div class="caveat" style="background:#eaf1ff;border-color:#0f62fe;border-left-color:#0f62fe;color:#0a2a66"><strong>Edition 2 notice.</strong> The first section holds <strong>21 new contacts read live in Sales Navigator on Dec 14, 2026</strong> (page 1 of one search: keywords data, AI, architecture, platform, cloud; Director, Vice President and CXO; SS&amp;C ID 7684; 720 results over 29 pages). Four people on that page were already listed, and their title, degree and CRM status matched: Vaibhav Pradhan, Robert C. Wood, Claudio Sanhueza and Chris Coolbergen. The 21 cards in the Update CRM, In CRM and Not in CRM sections are from the Nov 23, 2026 read; those four were re-confirmed and the other 17 were not re-pulled, so confirm role and CRM status before outreach. Below the new contacts is a table of December signals and the contacts each one best supports.</div>
+
+  <div class="caveat"><strong>How to read this page.</strong> The first section was read live in Sales Navigator on Dec 14, 2026 and the other three sections on Nov 23, 2026, in each case from page 1 of each search only (Nov 23: the title search returned 58 results over 3 pages and the C-suite search 14). Nothing was messaged, connected or saved. Title, degree, CRM status and TeamLink counts are as Sales Navigator showed them; confirm each person is still in role before outreach. Ranking follows CRM status first (Update CRM, then In CRM, then Not in CRM), then fit to the AI governance and data play, then path strength. Scores (0–100) are a judgement of role fit, not a Sales Navigator metric. Warmth: only Judy E. Nelson and Kallappa Ambi are 2nd degree, and neither connecting path was opened, so no contact is rated Hot. TeamLink counts show an intro path exists; the people behind them were not opened. SS&amp;C shows as In CRM at the account level with high buyer intent. Contacts marked "Update CRM" have a stale record, so reconnect before a cold touch.</div>
+
+  <div class="jump">
+    <a href="#start" style="background:var(--accent);color:#fff;border-color:var(--accent)">Start here</a>
+    <a href="#new">New Dec 14 (21)</a>
+    <a href="#hooks">New hooks</a>
+    <a href="#update">Update CRM (4, Nov 23)</a>
+    <a href="#incrm">In CRM (9, Nov 23)</a>
+    <a href="#notcrm">Not in CRM (8, Nov 23)</a>
+    <a href="#gaps">Gaps</a>
+  </div>
+
+  <h3 class="sec" id="start">Start here</h3>
+  <table>
+    <tr><th>Who</th><th>Why first</th><th>Watch-out</th></tr>
+    <tr><td><strong>Paul Ives</strong> · AI Governance, Engineering</td><td>Update CRM, an AI governance role, 1 TeamLink path.</td><td>Practitioner level; use him to learn how governance is built, not to sign.</td></tr>
+    <tr><td><strong>Benjamin Wasson, MBA</strong> · AI Governance Chair</td><td>In CRM, chairs AI governance and runs AI product management, so he maps to the watsonx.governance conversation. 2 TeamLink paths.</td><td>Sits in the innovation lab; budget owner is unknown.</td></tr>
+    <tr><td><strong>Ronan McGuinness</strong> · Chief Information Officer</td><td>Best persona match for the sponsor role, 11 TeamLink paths, follows your company.</td><td>Not in CRM and 3rd degree, so no warm entry. Approach through a TeamLink path, not cold.</td></tr>
+  </table>
+
+  <h3 class="sec" id="hooks">New hooks since Nov 23</h3>
+  <table>
+    <tr><th>December signal</th><th>Best-fit contacts (from the Nov 23 read)</th><th>Suggested question</th></tr>
+    <tr><td><strong>WorkHQ: 20+ organizations; FedRAMP Class D</strong> (Dec 10, 4 days ago). 1,100+ internal workflows, 200+ agents.</td><td>Benjamin Wasson (AI Governance Chair) · Paul Ives (AI Governance, Engineering) · Preethi G. (AI &amp; Data Governance) · Tim Kropp (Global CISO)</td><td>"How do you evidence governance of those internal agents to an auditor, across the model providers you use?"</td></tr>
+    <tr><td><strong>Refinancing closed Nov 6</strong> (38 days ago); stock about 14% below its Oct 22 close.</td><td>Ronan McGuinness (CIO) · George Quiles (IT Infrastructure) · Claudio Sanhueza (Cloud Infrastructure Ops) · Brandon Frost (Virtualization Infrastructure)</td><td>"Where is SS&amp;C looking for infrastructure cost relief that does not slow the AI roadmap?"</td></tr>
+    <tr><td><strong>Toroa Fund (Nov 30) and Thailand licence (Dec 2)</strong>: new regulated regions.</td><td>Chris Coolbergen (Enterprise &amp; Solutions Architecture) · Dan Roberts (CIO, APAC) · Vaibhav Pradhan (Global Data Infrastructure)</td><td>"How are you standing up data controls and infrastructure region by region?"</td></tr>
+    <tr><td><strong>Black Diamond sponsored model program</strong> (Dec 9) and the WIT slowdown.</td><td>Taylor J. Harris (Division CISO, WIT)</td><td>"As Black Diamond opens to asset-manager models, how do you control which data and agents touch client portfolios?"</td></tr>
+    <tr><td><strong>QKS Group SPARK Matrix Leader</strong> (Dec 8) for Blue Prism.</td><td>Curt Burmeister (CTO and Co-Head, Algorithmics) is a business-unit CTO, not the Blue Prism owner; no Blue Prism contact was pulled.</td><td>Use only after the parent conversation opens; IBM competes with this product.</td></tr>
+  </table>
+  <p style="font-size:12px;color:#525252;margin:6px 0 18px">Mapping signals to people is my inference from titles, not something SS&amp;C or Sales Navigator stated. Dec 15 dividend, Dec 11 indices and Stone's option exercise (Dec 9) were left out because they give no contact a reason to talk.</p>
+
+  <section class="acct" id="new">
+    <div class="acct-h">
+      <div><span class="tier t-in">New · Dec 14</span><h2>New contacts, read Dec 14</h2><div class="hook">21 people not in the Nov 23 list, read live from Sales Navigator today. 2 Update CRM, 5 In CRM, 14 Not in CRM. Ranked by CRM status, then fit, then path strength.</div></div>
+      <div class="cnt">21 contacts</div>
+    </div>
+    <div class="grid">
+      <div class="ct practitioner">
+        <div class="ct-top"><div><div class="ct-name">Herman Lee</div><div class="ct-title">Sr Director, Head of AI Enablement &amp; AI Engineering | GIDS &amp; Retirement Services US</div></div><div class="score" title="Role-fit score">92</div></div>
+        <div class="tags"><span class="tg b-practitioner">Practitioner</span><span class="tg b-update">Update CRM</span><span class="tg">3rd degree</span><span class="tg">2 TeamLink</span><span class="tg">Follows your company</span><span class="tg">Recently hired</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Heads AI enablement and AI engineering for the Retirement Services US group, 3 months in role and recently hired. The person most likely to be setting how AI is built and controlled across that unit. <em>Toronto, Ontario, Canada.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAACitr8B2yO2cYmKfLHzey26LWyPYnJmM8c" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct practitioner">
+        <div class="ct-top"><div><div class="ct-name">James Petidis</div><div class="ct-title">Director of Cloud Security and Governance</div></div><div class="score" title="Role-fit score">88</div></div>
+        <div class="tags"><span class="tg b-practitioner">Practitioner</span><span class="tg b-update">Update CRM</span><span class="tg">3rd degree</span><span class="tg">6 TeamLink</span><span class="tg">Follows your company</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Owns cloud security and governance. 6 TeamLink paths is the strongest path count among the practitioners, and he follows your company. The natural contact for where agent access and audit controls sit. <em>Melbourne, Victoria, Australia.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAAcci8kBZaGJ1lq6fxPhfgeWkjhUl0rIUzE" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct practitioner">
+        <div class="ct-top"><div><div class="ct-name">Leo Bello</div><div class="ct-title">Director, Head US AI &amp; Automation (GIDS &amp; RS)</div></div><div class="score" title="Role-fit score">90</div></div>
+        <div class="tags"><span class="tg b-practitioner">Practitioner</span><span class="tg">In CRM</span><span class="tg">3rd degree</span><span class="tg">4 TeamLink (1 Executive)</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Heads US AI and automation for the GIDS and Retirement Services units, 2 years 7 months in role, last active 2 days ago on Sales Navigator. 4 TeamLink paths, 1 an executive. Check the CRM history first. <em>Rochester, New York Metropolitan Area.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAABMeGEBTK1F-snL8jf_hhw6bqwBKVrpJ9M" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct executive">
+        <div class="ct-top"><div><div class="ct-name">Drew Rapenchuk</div><div class="ct-title">Managing Director- Systems, Domains, and Data Platform</div></div><div class="score" title="Role-fit score">80</div></div>
+        <div class="tags"><span class="tg b-executive">Executive</span><span class="tg">In CRM</span><span class="tg">3rd degree</span><span class="tg">1 TeamLink</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Managing Director over systems, domains and the data platform. The nearest owner of the platform a lineage or governance layer would sit on. 4 years 1 month in role.</div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAAt_s9wBEkLvJxDg8G4pLiZg4ZSQgd_wmjA" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct practitioner">
+        <div class="ct-top"><div><div class="ct-name">Umit Gezer</div><div class="ct-title">Director of Architecture</div></div><div class="score" title="Role-fit score">62</div></div>
+        <div class="tags"><span class="tg b-practitioner">Practitioner</span><span class="tg">In CRM</span><span class="tg">3rd degree</span><span class="tg">No TeamLink path</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Director of Architecture for the Bluedoor platform per his own profile text. Product architecture voice, useful for how a platform team would adopt governance tooling.</div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAAt2NRwBE55r1LKhbKfYXp6rwB0XPuLEgGE" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct practitioner">
+        <div class="ct-top"><div><div class="ct-name">Kam Arbabi</div><div class="ct-title">Director - APAC Enterprise Architecture</div></div><div class="score" title="Role-fit score">60</div></div>
+        <div class="tags"><span class="tg b-practitioner">Practitioner</span><span class="tg">In CRM</span><span class="tg">3rd degree</span><span class="tg">No TeamLink path</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Director of Enterprise Architecture for APAC, about 20 years at SS&amp;C. Fits the Thailand licence and region-by-region data-control question.</div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAABGN7cMBtytwt1LW0wgfOz1klhMMa2J8T_w" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct practitioner">
+        <div class="ct-top"><div><div class="ct-name">Joseph A. Wascholl Jr.</div><div class="ct-title">Sr Director, Cloud Infrastructure Operations</div></div><div class="score" title="Role-fit score">58</div></div>
+        <div class="tags"><span class="tg b-practitioner">Practitioner</span><span class="tg">In CRM</span><span class="tg">3rd degree</span><span class="tg">No TeamLink path</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Senior Director, Cloud Infrastructure Operations, 18 years 11 months in role. Infrastructure operations voice, secondary to the governance owners. <em>Windsor, Connecticut, United States.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAATib3EBbb4BDW-Hu0aojIqrI3hcLZ-gSbM" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct executive">
+        <div class="ct-top"><div><div class="ct-name">Kallappa Ambi</div><div class="ct-title">Managing Director, Security &amp; Global Head of GRC (AI, Security &amp; Privacy)</div></div><div class="score" title="Role-fit score">95</div></div>
+        <div class="tags"><span class="tg b-executive">Executive</span><span class="tg">Not in CRM</span><span class="tg">2nd degree</span><span class="tg">6 TeamLink (1 Executive)</span><span class="tg b-warm">Warm</span></div>
+        <div class="why">Managing Director and Global Head of GRC covering AI, security and privacy. The closest title match to an AI governance owner in this pull. 2nd degree, so the nearest warm entry in this pull; the connecting path was not opened. <em>New York, New York, United States.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAAGCAVABlCtdoox6HlkoPDlLsgHybQ29R84" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct practitioner">
+        <div class="ct-top"><div><div class="ct-name">George Kouvaras</div><div class="ct-title">Director of AI</div></div><div class="score" title="Role-fit score">88</div></div>
+        <div class="tags"><span class="tg b-practitioner">Practitioner</span><span class="tg">Not in CRM</span><span class="tg">3rd degree</span><span class="tg">2 TeamLink</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Director of AI, 5 months in role, joined from UBS where he led AI and data science. New to SS&amp;C, so likely still shaping the approach. 2 TeamLink paths. <em>London Area, United Kingdom.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAAxbKk0BKOysZIVNFWAXOfvRSb8w4sYWJeI" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct practitioner">
+        <div class="ct-top"><div><div class="ct-name">Markus Hall</div><div class="ct-title">Director, AI Strategy and Delivery</div></div><div class="score" title="Role-fit score">86</div></div>
+        <div class="tags"><span class="tg b-practitioner">Practitioner</span><span class="tg">Not in CRM</span><span class="tg">3rd degree</span><span class="tg">No TeamLink path</span><span class="tg">Recently hired</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Director of AI strategy and delivery, 3 months in role and recently hired. Strategy owner for AI delivery, so a fit for how agents are governed at scale. <em>Greater London, England, United Kingdom.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAA3ChtIBuymvW9sQu07BD2e4oqRHBm1QFcg" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct practitioner">
+        <div class="ct-top"><div><div class="ct-name">Josh McDonnell</div><div class="ct-title">Director of AI - Client Experience (CX)</div></div><div class="score" title="Role-fit score">82</div></div>
+        <div class="tags"><span class="tg b-practitioner">Practitioner</span><span class="tg">Not in CRM</span><span class="tg">3rd degree</span><span class="tg">3 TeamLink</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Director of AI for client experience, 6 months in role. Client-facing AI is where governance evidence matters most. 3 TeamLink paths. <em>New York, New York, United States.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAAF1k-wBneTVruF_xfPr3kaAy8b4D1eb6Sw" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct practitioner">
+        <div class="ct-top"><div><div class="ct-name">Peter Beardsmore</div><div class="ct-title">Director - AI</div></div><div class="score" title="Role-fit score">80</div></div>
+        <div class="tags"><span class="tg b-practitioner">Practitioner</span><span class="tg">Not in CRM</span><span class="tg">3rd degree</span><span class="tg">No TeamLink path</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Director of AI, 8 months in role and 3 years 7 months at SS&amp;C. Hands-on AI leadership with company context. <em>Faringdon, England, United Kingdom.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAACBtgcAB6oCUGFx2CTllCsqubJPJbeGeIUo" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct practitioner">
+        <div class="ct-top"><div><div class="ct-name">Richard M.</div><div class="ct-title">Director, Automation &amp; AI Services - GIDS EMEA</div></div><div class="score" title="Role-fit score">78</div></div>
+        <div class="tags"><span class="tg b-practitioner">Practitioner</span><span class="tg">Not in CRM</span><span class="tg">3rd degree</span><span class="tg">1 TeamLink</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Director of automation and AI services for GIDS EMEA. An EMEA operations lens on the automation and agent program. 1 TeamLink path. <em>London, England, United Kingdom.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAAJ-UF8BYbPOqR6lytPEVJn8NXQIRjlRyLc" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct practitioner">
+        <div class="ct-top"><div><div class="ct-name">Paul O'Neill</div><div class="ct-title">Director of Data Protection</div></div><div class="score" title="Role-fit score">76</div></div>
+        <div class="tags"><span class="tg b-practitioner">Practitioner</span><span class="tg">Not in CRM</span><span class="tg">3rd degree</span><span class="tg">1 TeamLink</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Director of Data Protection. Privacy and data-protection owner, relevant to lineage and data-handling evidence. 1 TeamLink path. <em>Perth, Scotland, United Kingdom.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAC63gg0BkdGpwUF1j6H7RDSAKVzA96_ks8U" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct practitioner">
+        <div class="ct-top"><div><div class="ct-name">Fiona C.</div><div class="ct-title">Head of Privacy and Data Protection, APAC</div></div><div class="score" title="Role-fit score">74</div></div>
+        <div class="tags"><span class="tg b-practitioner">Practitioner</span><span class="tg">Not in CRM</span><span class="tg">3rd degree</span><span class="tg">No TeamLink path</span><span class="tg">Recently hired</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Head of Privacy and Data Protection for APAC, 4 months in role and recently hired. Fits the Thailand and APAC regulated-region signal. <em>Sydney, New South Wales, Australia.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAAfDPqkBg5ijkYt-WQYVNpaAWUaygQ0fPQU" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct practitioner">
+        <div class="ct-top"><div><div class="ct-name">Alex Schlesinger, MBA</div><div class="ct-title">Director, AI Product Management</div></div><div class="score" title="Role-fit score">74</div></div>
+        <div class="tags"><span class="tg b-practitioner">Practitioner</span><span class="tg">Not in CRM</span><span class="tg">3rd degree</span><span class="tg">1 TeamLink</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Director of AI product management, 2 years 3 months in role. A second AI product voice alongside Benjamin Wasson, who holds a similar title. 1 TeamLink path.</div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAAeKas8BS-PfGZDLvBNgubAG-XB_-pwRst4" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct practitioner">
+        <div class="ct-top"><div><div class="ct-name">Richard Tomes</div><div class="ct-title">Head of Platform Solutions Engineering</div></div><div class="score" title="Role-fit score">66</div></div>
+        <div class="tags"><span class="tg b-practitioner">Practitioner</span><span class="tg">Not in CRM</span><span class="tg">3rd degree</span><span class="tg">No TeamLink path</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Head of Platform Solutions Engineering, 11 months in role. Platform engineering voice. <em>Kingston Upon Thames, England, United Kingdom.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAAPDKh4BRXlkPC69-Q67I803TdAlCmHh4aA" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct practitioner">
+        <div class="ct-top"><div><div class="ct-name">Manohar Sobhani</div><div class="ct-title">Director Software Engineering &amp; Architecture</div></div><div class="score" title="Role-fit score">64</div></div>
+        <div class="tags"><span class="tg b-practitioner">Practitioner</span><span class="tg">Not in CRM</span><span class="tg">3rd degree</span><span class="tg">No TeamLink path</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Director of software engineering and architecture, 5 years in role. Architecture voice; no governance link in his title. <em>Boca Raton, Florida, United States.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAAHPsqkBKmqW67JR5UlXvG2D62xdDTgHY5c" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct practitioner">
+        <div class="ct-top"><div><div class="ct-name">Ilan Simon</div><div class="ct-title">Senior Director, Cloud Development</div></div><div class="score" title="Role-fit score">62</div></div>
+        <div class="tags"><span class="tg b-practitioner">Practitioner</span><span class="tg">Not in CRM</span><span class="tg">3rd degree</span><span class="tg">2 TeamLink</span><span class="tg">Follows your company</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Senior Director, Cloud Development, 7 years 1 month in role. Follows your company. 2 TeamLink paths.</div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAACMMP0B-unUZxX1_hnRDZ8cbFQFG-1BZuU" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct practitioner">
+        <div class="ct-top"><div><div class="ct-name">Jamie Bradley</div><div class="ct-title">Director - Architecture</div></div><div class="score" title="Role-fit score">58</div></div>
+        <div class="tags"><span class="tg b-practitioner">Practitioner</span><span class="tg">Not in CRM</span><span class="tg">3rd degree</span><span class="tg">2 TeamLink</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Director of architecture, 5 years 3 months in role. 2 TeamLink paths. No governance link in his title. <em>Kansas City, Missouri, United States.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAAFR7-QB2DcwVNhZHCvCxtDeNfB8xabptzs" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct practitioner">
+        <div class="ct-top"><div><div class="ct-name">John Beno</div><div class="ct-title">Director Windows Architecture</div></div><div class="score" title="Role-fit score">48</div></div>
+        <div class="tags"><span class="tg b-practitioner">Practitioner</span><span class="tg">Not in CRM</span><span class="tg">3rd degree</span><span class="tg">No TeamLink path</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Director of Windows architecture. His profile About text says he is looking for a new place to contribute, so confirm he is still at SS&amp;C before any outreach. <em>Florence, Massachusetts, United States.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAAAxFY4Bx_SSX-vSan4aRe-H_Pz7DEKoCdY" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="acct" id="update">
+    <div class="acct-h">
+      <div><span class="tier t-update">Update CRM</span><h2>Reconnect first</h2><div class="hook">The CRM record is stale. Refresh it, then reach out. 4 contacts, all 3rd degree.</div></div>
+      <div class="cnt">4 contacts</div>
+    </div>
+    <div class="grid">
+      <div class="ct practitioner">
+        <div class="ct-top"><div><div class="ct-name">Paul Ives</div><div class="ct-title">AI Governance - Engineering</div></div><div class="score" title="Role-fit score">90</div></div>
+        <div class="tags"><span class="tg b-practitioner">Practitioner</span><span class="tg b-update">Update CRM</span><span class="tg">3rd degree</span><span class="tg">1 TeamLink</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Builds the governance tooling directly, and 9 months in role. Natural first conversation on how SS&amp;C governs its own agents. <em>Toronto, Ontario, Canada.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAABmkpsBXa0vrU3_XaYSvdDCYWGeFn5BouQ,NAME_SEARCH,dOTd" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct practitioner">
+        <div class="ct-top"><div><div class="ct-name">Vaibhav Pradhan</div><div class="ct-title">Senior Director, Global Data Infrastructure &amp; Platform Services</div></div><div class="score" title="Role-fit score">86</div></div>
+        <div class="tags"><span class="tg b-practitioner">Practitioner</span><span class="tg b-update">Update CRM</span><span class="tg">3rd degree</span><span class="tg">1 Executive TeamLink</span><span class="tg">Follows your company</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Owns the global data platform that lineage and governance would sit on. An executive TeamLink path exists. <em>San Diego, California, United States.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAAB0UucBPZAQXR5gAAPpedgsmwg-KjbyQfs,NAME_SEARCH,PMSw" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct practitioner">
+        <div class="ct-top"><div><div class="ct-name">Robert C. Wood</div><div class="ct-title">Managing Director, Cyber Defense Operations</div></div><div class="score" title="Role-fit score">70</div></div>
+        <div class="tags"><span class="tg b-practitioner">Practitioner</span><span class="tg b-update">Update CRM</span><span class="tg">3rd degree</span><span class="tg">TeamLink not captured</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Security operations voice for agent access and audit controls around WorkHQ. Secondary to the governance owners. <em>Denver Metropolitan Area.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAAJ5Cy4Bh4Xk-mUfSKUwCGHYYhwnhDQWmuA,NAME_SEARCH,yXUO" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct executive">
+        <div class="ct-top"><div><div class="ct-name">Lea Feleciano</div><div class="ct-title">Chief Operating Officer, Retirement Solutions</div></div><div class="score" title="Role-fit score">55</div></div>
+        <div class="tags"><span class="tg b-executive">Executive</span><span class="tg b-update">Update CRM</span><span class="tg">3rd degree</span><span class="tg">TeamLink not captured</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Business-unit operations executive. Useful as a user-side sponsor for automation, not as a technical buyer. <em>Mansfield, Massachusetts, United States.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAALfC8wBr3HwdBahDve39Vo7_aLhNGIn4po,NAME_SEARCH,5gR4" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="acct" id="incrm">
+    <div class="acct-h">
+      <div><span class="tier t-in">In CRM</span><h2>Already in the system</h2><div class="hook">Existing records. Check the CRM history before any touch. 9 contacts, 8 are 3rd degree and 1 is 2nd degree.</div></div>
+      <div class="cnt">9 contacts</div>
+    </div>
+    <div class="grid">
+      <div class="ct practitioner">
+        <div class="ct-top"><div><div class="ct-name">Benjamin Wasson, MBA</div><div class="ct-title">Director, AI Product Management | AI Governance Chair</div></div><div class="score" title="Role-fit score">94</div></div>
+        <div class="tags"><span class="tg b-practitioner">Practitioner</span><span class="tg">In CRM</span><span class="tg">3rd degree</span><span class="tg">2 TeamLink</span><span class="tg">Best Entry</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Chairs AI governance and directs AI products for the innovation lab. Closest fit to the watsonx.governance play. 1 year 10 months in role. <em>Metro Jacksonville.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAAFGFTUBVlI9KzDQVx88CZBzyBRl7dUUkio,NAME_SEARCH,2C-T" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct executive">
+        <div class="ct-top"><div><div class="ct-name">Tim Kropp</div><div class="ct-title">Global CISO</div></div><div class="score" title="Role-fit score">82</div></div>
+        <div class="tags"><span class="tg b-executive">Executive</span><span class="tg">In CRM</span><span class="tg">3rd degree</span><span class="tg">11 TeamLink</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Group-level control owner for AI risk and agent access. Strongest intro-path count among the executives. 7 years 3 months in role. <em>New York, New York, United States.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAAClI2QBwE6yUdm43QEdwTTTzJkws3ia8qg,NAME_SEARCH,GKr9" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct executive">
+        <div class="ct-top"><div><div class="ct-name">Curt Burmeister</div><div class="ct-title">Chief Technology Officer &amp; Co-Head, SS&amp;C Algorithmics</div></div><div class="score" title="Role-fit score">80</div></div>
+        <div class="tags"><span class="tg b-executive">Executive</span><span class="tg">In CRM</span><span class="tg">3rd degree</span><span class="tg">4 TeamLink</span><span class="tg">Past colleague</span><span class="tg">Follows your company</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Business-unit CTO, not group CTO, with a past-colleague link. Good for a risk-analytics and model-governance angle. <em>Greater Boston.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAAAEjXABYAcAcxUGGpzoXytAFe9obbGRjdc,NAME_SEARCH,C0_S" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct executive">
+        <div class="ct-top"><div><div class="ct-name">Dan Roberts</div><div class="ct-title">Chief Information Officer, APAC</div></div><div class="score" title="Role-fit score">78</div></div>
+        <div class="tags"><span class="tg b-executive">Executive</span><span class="tg">In CRM</span><span class="tg">3rd degree</span><span class="tg">1 TeamLink</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Regional CIO. Relevant for data residency and regional governance, but not the group sponsor. <em>Greater Sydney Area.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAALveOoBHyrATeIbtIbLiuO2uDIv1Wsjo3g,NAME_SEARCH,8IiN" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct practitioner">
+        <div class="ct-top"><div><div class="ct-name">George Quiles</div><div class="ct-title">Senior Director of IT Infrastructure</div></div><div class="score" title="Role-fit score">68</div></div>
+        <div class="tags"><span class="tg b-practitioner">Practitioner</span><span class="tg">In CRM</span><span class="tg">3rd degree</span><span class="tg">1 TeamLink</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Runs infrastructure for the WorkHQ and agent footprint. Entry point for an infrastructure and automation conversation. <em>New York City Metropolitan Area.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAAF9nOcBjFiBvsyqbsJVXR42V3jkmdUHIIk,NAME_SEARCH,rtYa" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct practitioner">
+        <div class="ct-top"><div><div class="ct-name">Claudio Sanhueza</div><div class="ct-title">Senior Director, Cloud Infrastructure Operations</div></div><div class="score" title="Role-fit score">64</div></div>
+        <div class="tags"><span class="tg b-practitioner">Practitioner</span><span class="tg">In CRM</span><span class="tg">3rd degree</span><span class="tg">3 TeamLink</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Cloud operations owner. Relevant if the refinancing (closed Nov 6) and cost focus turn into a hybrid-cloud review. <em>Greater Toronto Area, Canada.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAAByWIoBpCbf5dD1K8aQR_TcKh36e2q8q2U,NAME_SEARCH,0na-" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct executive">
+        <div class="ct-top"><div><div class="ct-name">Brantley Synco</div><div class="ct-title">Chief Health Information Privacy &amp; Security Officer</div></div><div class="score" title="Role-fit score">62</div></div>
+        <div class="tags"><span class="tg b-executive">Executive</span><span class="tg">In CRM</span><span class="tg">3rd degree</span><span class="tg">No TeamLink shown</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Privacy and compliance owner for the health business. Fits the governance angle for regulated health data (the Dec 10 release says WorkHQ is FedRAMP Class D; Edition 1's FedRAMP High came from a social post). <em>Birmingham, Alabama, United States.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAAEMkFsB9h3VO5ArE9SzHs2LRxBPA6VHoOg,NAME_SEARCH,fdec" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct executive">
+        <div class="ct-top"><div><div class="ct-name">Judy E. Nelson</div><div class="ct-title">Chief Operating Officer</div></div><div class="score" title="Role-fit score">60</div></div>
+        <div class="tags"><span class="tg b-executive">Executive</span><span class="tg">In CRM</span><span class="tg">2nd degree</span><span class="tg">No TeamLink shown</span><span class="tg b-warm">Warm</span></div>
+        <div class="why">Only 2nd-degree contact found; the connecting path was not opened. Operations executive, so use her for a business-case conversation. <em>Greater Philadelphia.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAAGcOBEBNWwJub7yNdguBhvCOPhZszMmCuo,NAME_SEARCH,lwAD" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct executive">
+        <div class="ct-top"><div><div class="ct-name">Rahul Kanwar</div><div class="ct-title">President and Chief Operating Officer</div></div><div class="score" title="Role-fit score">58</div></div>
+        <div class="tags"><span class="tg b-executive">Executive</span><span class="tg">In CRM</span><span class="tg">3rd degree</span><span class="tg">No TeamLink shown</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Top operating executive, 21 years 11 months at SS&amp;C. Senior air cover to name in a plan, not a first-touch target. <em>New York City Metropolitan Area.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAABC5mO0BYX8P-TX4owPoVkeGr_WdhIeQnzI,NAME_SEARCH,oU-M" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="acct" id="notcrm">
+    <div class="acct-h">
+      <div><span class="tier t-not">Not in CRM</span><h2>New to the system</h2><div class="hook">No CRM record. Create one before outreach. 8 contacts, all 3rd degree.</div></div>
+      <div class="cnt">8 contacts</div>
+    </div>
+    <div class="grid">
+      <div class="ct executive">
+        <div class="ct-top"><div><div class="ct-name">Ronan McGuinness</div><div class="ct-title">Chief Information Officer</div></div><div class="score" title="Role-fit score">96</div></div>
+        <div class="tags"><span class="tg b-executive">Executive</span><span class="tg">Not in CRM</span><span class="tg">3rd degree</span><span class="tg">11 TeamLink (4 Executive)</span><span class="tg">Follows your company</span><span class="tg">Best Entry</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Best persona match for the sponsor role, 1 year 10 months in role. The strongest intro-path count of any CIO found. Group CTO and Chief AI Officer were not found. <em>Greater Dublin.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAAMSl7kBTZz8rxYYNeHw0mY8LfGxoM8emjE,NAME_SEARCH,_Bs3" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct practitioner">
+        <div class="ct-top"><div><div class="ct-name">Preethi G.</div><div class="ct-title">Associate Director / Staff Manager, AI &amp; Data Governance</div></div><div class="score" title="Role-fit score">88</div></div>
+        <div class="tags"><span class="tg b-practitioner">Practitioner</span><span class="tg">Not in CRM</span><span class="tg">3rd degree</span><span class="tg">2 TeamLink</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Runs AI and data governance day to day, 11 years 11 months in role. A strong lineage and governance champion. <em>Greater Chicago Area.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAAqMZgUBc43udKTZE9Mxic6FLUwKhrr2E98,NAME_SEARCH,sUDt" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct practitioner">
+        <div class="ct-top"><div><div class="ct-name">Sai Krishna Chilamakurthi</div><div class="ct-title">AI Technology &amp; Governance Lead | Product and Project Management | Lead Software Engineer</div></div><div class="score" title="Role-fit score">84</div></div>
+        <div class="tags"><span class="tg b-practitioner">Practitioner</span><span class="tg">Not in CRM</span><span class="tg">3rd degree</span><span class="tg">No TeamLink shown</span><span class="tg">Follows your company</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Delivery-side AI governance lead who follows your company, a small plus for a first touch. <em>Hyderabad, Telangana, India.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAABiU7M8BzJGM8JM-aJjRyHnXDtScrviTWeg,NAME_SEARCH,PkXa" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct practitioner">
+        <div class="ct-top"><div><div class="ct-name">Chris Coolbergen</div><div class="ct-title">Head Of Enterprise &amp; Solutions Architecture</div></div><div class="score" title="Role-fit score">78</div></div>
+        <div class="tags"><span class="tg b-practitioner">Practitioner</span><span class="tg">Not in CRM</span><span class="tg">3rd degree</span><span class="tg">No TeamLink shown</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Sets architecture standards across the group, 11 years 8 months in role. Decides where governance and lineage tooling fit. <em>United Kingdom.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAAGYrAIBtq-tovOqhHOlpawfJbnoOw2egRY,NAME_SEARCH,31eb" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct executive">
+        <div class="ct-top"><div><div class="ct-name">Taylor J. Harris</div><div class="ct-title">Division Chief Information Security Officer (Div. CISO), SS&amp;C Wealth, Investment &amp; Technology (WIT)</div></div><div class="score" title="Role-fit score">72</div></div>
+        <div class="tags"><span class="tg b-executive">Executive</span><span class="tg">Not in CRM</span><span class="tg">3rd degree</span><span class="tg">4 TeamLink</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Security owner for the WIT division, the unit that slowed from nearly 10% growth in Q2. Control questions on agents land here. <em>Greater Birmingham, Alabama Area.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAAtPvS0BYyA__E43oYchJmyTWilPZ-Fz8hA,NAME_SEARCH,kY95" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct practitioner">
+        <div class="ct-top"><div><div class="ct-name">Yonathan Tedla</div><div class="ct-title">Senior Director - Head of Software Development, Infrastructure, &amp; Engineering Services</div></div><div class="score" title="Role-fit score">70</div></div>
+        <div class="tags"><span class="tg b-practitioner">Practitioner</span><span class="tg">Not in CRM</span><span class="tg">3rd degree</span><span class="tg">No TeamLink shown</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Leads engineering and infrastructure services, 3 years 11 months in role. Entry point for pipeline and platform questions. <em>Lorton, Virginia, United States.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAAEVGJYBgp8C_Y18NcZhHnEtE-8nbP2z32k,NAME_SEARCH,HvmO" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct practitioner">
+        <div class="ct-top"><div><div class="ct-name">Brandon Frost</div><div class="ct-title">Sr. Director, Virtualization Infrastructure Engineering</div></div><div class="score" title="Role-fit score">66</div></div>
+        <div class="tags"><span class="tg b-practitioner">Practitioner</span><span class="tg">Not in CRM</span><span class="tg">3rd degree</span><span class="tg">1 Executive TeamLink</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Owns virtualization, the layer a cost review after the Nov 6 refinancing would touch first. An executive TeamLink path exists. <em>New York, New York, United States.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAA2H5c4Bdp2r_SkalWl9ohbA-Lj0bAKeSbk,NAME_SEARCH,UReY" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+      <div class="ct practitioner">
+        <div class="ct-top"><div><div class="ct-name">Zad B.</div><div class="ct-title">Principal Architect — Digital Asset Infrastructure, SS&amp;C Technologies | Calastone</div></div><div class="score" title="Role-fit score">62</div></div>
+        <div class="tags"><span class="tg b-practitioner">Practitioner</span><span class="tg">Not in CRM</span><span class="tg">3rd degree</span><span class="tg">1 TeamLink</span><span class="tg b-cold">Cold</span></div>
+        <div class="why">Architect at Calastone, the acquisition most likely counted in Q3 (not verified). Useful for how acquired platforms are brought under group governance. <em>London Area, United Kingdom.</em></div>
+        <div class="ct-foot"><a class="li" href="https://www.linkedin.com/sales/lead/ACwAAAbPYfwBad-Apo1rdWvEa9Ark_5HFsUZFko,NAME_SEARCH,plWT" target="_blank" rel="noopener">Sales Nav Lead ↗</a></div>
+      </div>
+    </div>
+  </section>
+
+  <h3 class="sec" id="gaps">Gaps and checks</h3>
+  <table>
+    <tr><th>Gap</th><th>What it means</th></tr>
+    <tr><td>17 contacts not re-read</td><td>The 17 contacts in the Nov 23 sections are as of Nov 23, 2026 (21 days before Dec 14). Titles, CRM status, degrees and TeamLink counts may have changed. Re-pull before outreach. Sales Navigator showed 18 senior leadership hires at the account on Dec 14; none were individually checked.</td></tr>
+    <tr><td>No group CTO or Chief AI Officer found</td><td>The title search returned a business-unit CTO (Algorithmics) and a CIO, but no group-level CTO or Chief AI Officer. Not publicly verified. Governance ownership appears to sit with the AI Governance Chair and the CISO organisation.</td></tr>
+    <tr><td>Page 1 only</td><td>The Dec 14 search returned 720 results over 29 pages; only page 1 (25 leads) was read, 21 of them new. The Nov 23 title search had 58 results over 3 pages and the C-suite search 14, page 1 each. Many relevant people sit beyond these pages.</td></tr>
+    <tr><td>Warm paths unverified</td><td>Judy E. Nelson is the only 2nd-degree contact and her connecting path was not opened. TeamLink counts show a path exists but not who it runs through. Open the TeamLink panel for Ronan McGuinness, Tim Kropp and Curt Burmeister before outreach.</td></tr>
+    <tr><td>TeamLink count differs by read</td><td>An earlier read showed Tim Kropp with 17 TeamLink connections; the latest read on Nov 23 showed 11. The lower, later figure is used.</td></tr>
+    <tr><td>Michael Rogalski not listed</td><td>President, Retirement Solutions appeared in an earlier search as In CRM with 2 TeamLink paths, but his profile link was not captured this pass, so he is left off.</td></tr>
+    <tr><td>Assistants not targeted</td><td>Two executive assistants (to the CIO and to the CTO) appear in results. They are gatekeepers, not buyers, and are not listed.</td></tr>
+    <tr><td>Emails and phones</td><td>Not publicly verified for any contact. Not collected.</td></tr>
+  </table>
+
+  <div class="foot">Made with IBM Bob · Edition 2 · Dec 14, 2026 · 21 contacts read Dec 14, 21 read Nov 23</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SS&amp;C Account Newsletter — Deep Dive · Phase 2 · Dec 14, 2026 · Edition 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F6FA;
+  --card:#FFFFFF;
+  --surface:#F0F2F7;
+  --surface-2:#E8EBF3;
+  --border:#DDE1EC;
+  --border-hi:#C8CEDD;
+  --text:#161C2D;
+  --text-mid:#3A4460;
+  --muted:#6B779A;
+  --accent:#0043CE;
+  --accent-hi:#0F62FE;
+  --accent-dim:rgba(0,67,206,.07);
+  --accent-line:rgba(0,67,206,.25);
+  --green:#006644;
+  --green-dim:rgba(0,102,68,.08);
+  --radius:5px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'IBM Plex Sans',-apple-system,sans-serif;font-size:14px;line-height:1.6;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+.owner-band{display:flex;align-items:baseline;gap:14px;padding:12px 28px;margin:26px 0 12px;background:var(--accent);color:#fff;border-radius:3px;}
+.owner-band .ob-name{font-size:15px;font-weight:700;letter-spacing:.04em;}
+.owner-band .ob-sub{font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.8;}
+.page{width:100%;background:var(--card);border-top:3px solid var(--accent-hi);box-shadow:0 1px 4px rgba(0,0,0,.06);margin-bottom:20px;scroll-margin-top:90px;}
+.se-topbar{background:rgba(255,255,255,.97);backdrop-filter:blur(16px);border-top:3px solid var(--accent-hi);border-bottom:1px solid var(--border);padding:0 24px;height:46px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;}
+.se-topbar-left{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.se-topbar-ibm{font-size:18px;font-weight:700;color:var(--accent-hi);letter-spacing:-0.5px;}
+.se-topbar-div{width:1px;height:16px;background:var(--border-hi);}
+.se-topbar-title{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
+.se-topbar-badge{font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:var(--accent-hi);color:#fff;padding:2px 9px;border-radius:20px;white-space:nowrap;}
+.se-topbar-mid{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:center;}
+.se-topbar-mid::-webkit-scrollbar{display:none;}
+.se-topbar-mid a{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:5px 10px;border-bottom:2px solid transparent;white-space:nowrap;transition:color .12s;}
+.se-topbar-mid a:hover{color:var(--accent);text-decoration:none;}
+.se-topbar-mid a.se-active{color:var(--accent-hi);border-bottom-color:var(--accent-hi);}
+.se-topbar-mid a.se-back{color:var(--muted);font-size:10px;}
+.se-topbar-mid .se-divider{color:var(--border-hi);padding:0 4px;font-size:11px;user-select:none;}
+.se-topbar-right-area{display:flex;align-items:center;gap:12px;flex-shrink:0;}
+.se-topbar-date{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;display:none;}
+@media(min-width:700px){.se-topbar-date{display:block;}}
+.acct-dropdown{position:relative;}
+.acct-dropdown-btn{display:flex;align-items:center;gap:6px;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-mid);background:var(--surface);border:1px solid var(--border);padding:5px 12px;border-radius:3px;cursor:pointer;white-space:nowrap;user-select:none;}
+.acct-dropdown-btn:hover{border-color:var(--border-hi);background:var(--surface-2);}
+.acct-dropdown-chevron{font-size:10px;transition:transform .2s;display:inline-block;}
+.acct-dropdown-btn.open .acct-dropdown-chevron{transform:rotate(180deg);}
+.acct-dropdown-menu{display:none;position:absolute;right:0;top:calc(100% + 6px);background:var(--card);border:1px solid var(--border);border-radius:4px;min-width:200px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.1);z-index:300;max-height:70vh;overflow-y:auto;}
+.acct-dropdown-menu.open{display:block;}
+.acct-dropdown-menu a{display:block;font-size:12px;font-weight:500;color:var(--text-mid);padding:9px 16px;border-bottom:1px solid var(--border);}
+.acct-dropdown-menu a:last-child{border-bottom:none;}
+.acct-dropdown-menu a:hover{background:var(--accent-dim);color:var(--accent);text-decoration:none;}
+.acct-dropdown-menu a.cover-link{color:var(--accent);font-weight:700;}
+.acct-dropdown-menu .dd-group-lbl{font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);padding:8px 16px 4px;border-bottom:1px solid var(--border);pointer-events:none;background:var(--surface);}
+.cover-page{width:100%;background:var(--card);border-top:3px solid var(--accent-hi);box-shadow:0 1px 4px rgba(0,0,0,.06);margin-bottom:20px;}
+.cover-hero{display:grid;grid-template-columns:220px 1fr;min-height:180px;}
+.cover-sidebar{background:var(--accent);padding:28px 24px;display:flex;flex-direction:column;gap:10px;}
+.cover-ibm-word{font-size:34px;font-weight:700;color:#fff;letter-spacing:-1px;line-height:1;}
+.cover-title{font-size:13px;font-weight:600;color:rgba(255,255,255,.85);line-height:1.4;margin-top:2px;}
+.cover-meta{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:4px;line-height:1.8;}
+.cover-edition{font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-top:auto;}
+.cover-signal-area{background:var(--surface);display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden;}
+.cover-body{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--border);}
+.cover-col{padding:24px 28px;}
+.cover-col-l{border-right:1px solid var(--border);}
+.cover-section-lbl{font-size:9px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;display:block;}
+.top-play-card{background:var(--surface);border-radius:var(--radius);padding:12px 14px;margin-bottom:8px;display:flex;gap:10px;align-items:flex-start;border-left:3px solid var(--accent-hi);}
+.top-play-num{font-size:16px;font-weight:700;color:var(--accent-hi);line-height:1;flex-shrink:0;min-width:22px;}
+.top-play-company{font-size:12px;font-weight:700;color:var(--text);line-height:1.2;}
+.top-play-signal{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45;}
+.top-play-badges{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap;}
+.qp-table{width:100%;border-collapse:collapse;}
+.qp-table thead tr{background:var(--accent);}
+.qp-table thead th{font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#fff;padding:8px 10px;text-align:left;}
+.qp-table tbody tr{border-bottom:1px solid var(--border);}
+.qp-table tbody tr:last-child{border-bottom:none;}
+.qp-table tbody tr:hover{background:var(--surface);}
+.qp-table td{padding:9px 10px;vertical-align:top;}
+.qp-acct{font-size:12px;font-weight:700;color:var(--accent);cursor:pointer;}
+.qp-acct:hover{text-decoration:underline;}
+.qp-play{font-size:11px;color:var(--muted);line-height:1.4;}
+.qp-badge{font-size:8px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:2px;white-space:nowrap;display:inline-block;}
+.qp-badge.b-strike{background:rgba(124,75,0,.1);color:#7C4B00;border:1px solid rgba(124,75,0,.25);}
+.qp-badge.b-engage{background:rgba(180,83,9,.1);color:#B45309;border:1px solid rgba(180,83,9,.25);}
+.qp-badge.b-standby{background:rgba(197,48,48,.1);color:#C53030;border:1px solid rgba(197,48,48,.25);}
+.cover-pill-nav{background:var(--surface);border-top:1px solid var(--border);padding:10px 28px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.cover-pill-lbl{font-size:8px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-right:4px;}
+.cover-pill{font-size:10px;font-weight:600;background:var(--card);border:1px solid var(--border);color:var(--text-mid);padding:3px 11px;border-radius:20px;text-decoration:none;}
+.cover-pill:hover{border-color:var(--accent-line);color:var(--accent);text-decoration:none;}
+.acct-brand-badge{font-size:9px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:3px;display:inline-block;}
+.br-dai{background:rgba(0,67,206,.1);color:#0043CE;border:1px solid rgba(0,67,206,.2);}
+.br-auto{background:rgba(90,24,154,.1);color:#5A189A;border:1px solid rgba(90,24,154,.2);}
+.br-stor{background:rgba(0,102,68,.1);color:#006644;border:1px solid rgba(0,102,68,.2);}
+.br-pc{background:rgba(180,83,9,.1);color:#B45309;border:1px solid rgba(180,83,9,.2);}
+.acct-header-row{display:flex;align-items:center;padding:20px 28px;gap:18px;border-bottom:1px solid var(--border);background:var(--card);}
+.acct-logo-cell{min-width:72px;display:flex;align-items:center;justify-content:center;}
+.acct-logo-placeholder{width:68px;height:42px;display:flex;align-items:center;justify-content:center;background:var(--surface);border:1px solid var(--border);border-radius:4px;font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.05em;}
+.acct-logo{max-width:68px;max-height:42px;object-fit:contain;}
+.acct-header-text{flex:1;}
+.acct-se-horizon{font-size:9px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.acct-name-large{font-size:22px;font-weight:700;color:var(--text);line-height:1.1;letter-spacing:-0.3px;}
+.acct-date-line{font-size:12px;color:var(--muted);margin-top:3px;}
+.acct-brand-row{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap;}
+.acct-brand-lbl{font-size:8px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-right:2px;}
+.tier-badge{font-size:8px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:2px;white-space:nowrap;display:inline-block;}
+.tier-strike{background:rgba(124,75,0,.1);color:#7C4B00;border:1px solid rgba(124,75,0,.25);}
+.tier-engage{background:rgba(180,83,9,.1);color:#B45309;border:1px solid rgba(180,83,9,.25);}
+.tier-standby{background:rgba(197,48,48,.1);color:#C53030;border:1px solid rgba(197,48,48,.25);}
+.lbl{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--accent);padding:4px 10px;min-width:90px;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;flex-shrink:0;}
+.lbl.lbl-dark{background:var(--surface-2);color:var(--text-mid);border:1px solid var(--border);}
+.lbl.lbl-green{background:var(--green-dim);color:var(--green);border:1px solid rgba(0,102,68,.2);}
+.lbl.lbl-muted{background:var(--surface);color:var(--muted);border:1px solid var(--border);}
+.pulse-row{background:var(--accent-dim);border-left:4px solid var(--accent-hi);padding:12px 28px;display:flex;gap:14px;align-items:flex-start;}
+.pulse-text{font-size:12.5px;color:var(--text-mid);line-height:1.65;}
+.dashed-div{border:none;border-top:1px dashed var(--border);margin:0;}
+.meta-rows{padding:0 28px 4px;background:var(--card);}
+.meta-row{display:flex;align-items:flex-start;gap:14px;padding:12px 0;border-bottom:1px solid var(--border);}
+.meta-row:last-child{border-bottom:none;}
+.meta-value-italic{font-size:13px;color:var(--text-mid);line-height:1.65;}
+.linkedin-row{display:flex;align-items:center;gap:10px;padding:9px 28px;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.li-text{font-size:11.5px;color:var(--muted);line-height:1.5;}
+.li-text strong{font-weight:700;color:var(--accent);}
+.dark-grid,.intel-grid{display:grid;grid-template-columns:1fr 1fr 230px;grid-auto-rows:auto;border-top:1px solid var(--border);}
+.grid-col-left,.grid-col-mid,.grid-col-right{padding:20px 24px;border-bottom:1px solid var(--border);}
+.grid-col-left{background:var(--card);border-right:1px solid var(--border);}
+.grid-col-mid{background:var(--surface);border-right:1px solid var(--border);}
+.grid-col-right{background:var(--surface-2);}
+.grid-label{display:flex;align-items:center;gap:6px;margin-bottom:10px;}
+.grid-chevron{background:var(--accent-dim);color:var(--accent);font-size:10px;font-weight:700;padding:2px 5px;border-radius:2px;letter-spacing:-1px;}
+.grid-label-text{font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);}
+.grid-col-left ul,.grid-col-mid ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px;}
+.grid-col-left li,.grid-col-mid li{font-size:13px;color:var(--text-mid);padding-left:16px;position:relative;line-height:1.6;}
+.grid-col-left li::before,.grid-col-mid li::before{content:'▸';position:absolute;left:0;color:var(--accent);font-size:9px;top:3px;font-weight:700;}
+.contact-entry{padding:10px 0;border-bottom:1px solid var(--border);}
+.contact-entry:last-child{border-bottom:none;}
+.contact-name{font-size:13px;font-weight:700;color:var(--text);}
+.contact-role{font-size:12px;color:var(--muted);margin-top:2px;}
+.contact-hook{font-size:12px;color:var(--accent);margin-top:3px;}
+.play-li-row{grid-column:1 / -1;}
+.ibm-play-bar-full{background:var(--accent);padding:20px 24px;}
+.play-bar-header{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;}
+.play-bar-left{flex:1;min-width:0;}
+.play-bar-right{flex-shrink:0;display:flex;flex-direction:column;gap:6px;align-items:flex-end;text-align:right;min-width:200px;}
+.play-bar-label{display:flex;align-items:center;gap:6px;margin-bottom:10px;}
+.play-bar-label-text{font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.65);}
+.play-main-text{font-size:14px;font-weight:700;color:#fff;margin-bottom:5px;}
+.play-supporting-text{font-size:12px;color:rgba(255,255,255,.8);margin-bottom:8px;}
+.play-meta-tier{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:3px;display:inline-block;white-space:nowrap;}
+.play-meta-tier.t-strike{background:rgba(255,255,255,.22);color:#fff;}
+.play-meta-tier.t-engage{background:rgba(255,255,255,.15);color:rgba(255,255,255,.9);}
+.play-meta-tier.t-standby{background:rgba(255,255,255,.1);color:rgba(255,255,255,.75);}
+.play-meta-window{font-size:10px;font-weight:600;color:rgba(255,255,255,.85);white-space:nowrap;}
+.play-meta-entry{font-size:11px;color:rgba(255,255,255,.65);line-height:1.45;text-align:right;max-width:220px;}
+.play-meta-entry strong{color:#fff;font-weight:700;}
+.play-detail-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border-top:1px solid rgba(255,255,255,.18);margin-top:14px;}
+.play-detail-col{padding:16px 18px;border-right:1px solid rgba(255,255,255,.12);position:relative;}
+.play-detail-col:last-child{border-right:none;}
+.play-rank-badge{display:inline-flex;align-items:center;gap:6px;margin-bottom:9px;}
+.play-rank-num{font-size:10px;font-weight:700;letter-spacing:.05em;background:rgba(255,255,255,.15);color:#fff;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
+.play-rank-num.r1{background:#fff;color:var(--accent);}
+.play-rank-lbl{font-size:8px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.45);}
+.play-rank-lbl.r1{color:rgba(255,255,255,.75);}
+.play-detail-name{font-size:13px;font-weight:700;color:#fff;margin-bottom:5px;line-height:1.3;}
+.play-detail-col:not(:first-child) .play-detail-name{color:rgba(255,255,255,.88);}
+.play-detail-hook{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:8px;}
+.play-detail-col:first-child .play-detail-hook{color:rgba(255,255,255,.7);}
+.play-detail-body{font-size:12.5px;color:rgba(255,255,255,.82);line-height:1.65;}
+.play-detail-col:first-child .play-detail-body{color:rgba(255,255,255,.92);}
+.play-detail-body strong{color:#fff;font-weight:700;}
+.play-why-text{font-size:12.5px;color:rgba(255,255,255,.75);line-height:1.65;border-top:1px solid rgba(255,255,255,.2);padding-top:10px;margin-top:6px;}
+.signal-list{display:flex;flex-direction:column;gap:7px;margin-top:2px;}
+.signal-item{font-size:13px;color:var(--text-mid);padding-left:16px;position:relative;line-height:1.6;}
+.signal-item::before{content:'▸';position:absolute;left:0;font-size:9px;top:3px;font-weight:700;}
+.signal-orange::before{color:#B45309;}
+.signal-blue::before{color:var(--accent-hi);}
+.signal-green::before{color:var(--green);}
+.intel-body{font-size:13px;color:var(--text-mid);line-height:1.7;}
+.intel-body strong{color:var(--text);}
+.lower-section{padding:20px 28px;display:flex;flex-direction:column;gap:16px;background:var(--surface);border-top:1px solid var(--border);}
+.lower-row{display:flex;gap:16px;align-items:flex-start;}
+.action-text{font-size:13px;color:var(--text-mid);line-height:1.7;}
+.talk-track-text{font-size:13px;color:var(--text-mid);line-height:1.7;background:var(--card);border-radius:0 4px 4px 0;padding:10px 14px;border-left:3px solid var(--accent-hi);}
+.signals-section{padding:18px 28px;background:var(--card);border-top:1px solid var(--border);}
+.hiring-section{padding:18px 28px;background:var(--surface);border-top:1px solid var(--border);}
+.section-lbl-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.section-lbl{font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);background:var(--surface-2);border:1px solid var(--border);padding:3px 10px;border-radius:3px;white-space:nowrap;flex-shrink:0;}
+.section-lbl.lbl-hiring{background:var(--green-dim);color:var(--green);border-color:rgba(0,102,68,.2);}
+.bullets-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;}
+.bullet-item{font-size:13px;color:var(--text-mid);line-height:1.6;padding-left:16px;position:relative;}
+.bullet-item::before{content:'▸';position:absolute;left:0;color:var(--accent);font-size:9px;top:4px;font-weight:700;}
+.bullet-item.hi-green::before{color:var(--green);}
+@media(max-width:640px){.bullets-grid{grid-template-columns:1fr;}}
+.thesis-row{padding:14px 28px;background:var(--accent-dim);border-top:1px solid var(--border);border-left:4px solid var(--accent);display:flex;gap:16px;align-items:flex-start;}
+.thesis-text{font-size:13px;color:var(--text-mid);line-height:1.7;}
+.thesis-text strong{color:var(--text);}
+.sources-row{display:flex;align-items:flex-start;gap:14px;padding:10px 28px;background:var(--surface);border-top:1px solid var(--border);flex-wrap:wrap;}
+.sources-links{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.sources-links a{font-size:11px;color:var(--accent);line-height:1.5;}
+.sources-links a:hover{text-decoration:underline;}
+.src-sep{color:var(--border-hi);font-size:10px;}
+.brand-filter-bar{background:rgba(244,246,250,.98);border-bottom:1px solid var(--border);padding:0 24px;height:40px;display:flex;align-items:center;gap:10px;position:sticky;top:48px;z-index:190;}
+.bf-lbl{font-size:8px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);white-space:nowrap;flex-shrink:0;}
+.bf-pills{display:flex;gap:5px;flex-wrap:nowrap;}
+.bf-pill{font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 12px;border-radius:2px;cursor:pointer;user-select:none;border:1px solid var(--border);color:var(--muted);background:transparent;transition:all .12s;white-space:nowrap;}
+.bf-pill:hover{color:var(--text);border-color:var(--border-hi);}
+.bf-pill.active{background:var(--accent-dim);color:var(--accent);border-color:var(--accent-line);}
+.bf-pill.active.p-all{background:var(--accent);color:#fff;border-color:var(--accent);}
+@media(max-width:760px){
+  .dark-grid,.intel-grid{grid-template-columns:minmax(0,1fr);}
+  .grid-col-left,.grid-col-mid,.grid-col-right{min-width:0;border-right:none;}
+  .play-bar-header{flex-direction:column;gap:12px;}
+  .play-bar-right{align-items:flex-start;text-align:left;min-width:0;max-width:100%;}
+  .play-meta-window{white-space:normal;}
+  .play-bar-header{min-width:0;}
+  .play-detail-grid{grid-template-columns:1fr;}
+  .play-detail-col{border-right:none;border-bottom:1px solid rgba(255,255,255,.12);padding:14px 16px;}
+  .play-detail-col:last-child{border-bottom:none;}
+  .cover-hero,.cover-body{grid-template-columns:1fr;}
+  .cover-col-l{border-right:none;border-bottom:1px solid var(--border);}
+}
+
+/* TOPNAV */
+.topnav{position:sticky;top:0;z-index:300;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);border-top:3px solid #0F62FE;border-bottom:1px solid #DDE1EC;height:51px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;}
+.tn-left{display:flex;align-items:center;gap:12px;flex-shrink:0;}
+.tn-ibm{font-family:'IBM Plex Sans',-apple-system,sans-serif;font-size:20px;font-weight:700;color:#0F62FE;letter-spacing:-.5px;}
+.tn-div{width:1px;height:18px;background:#C8CEDD;}
+.tn-title{font-family:'IBM Plex Sans',-apple-system,sans-serif;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#6B779A;}
+.tn-badge{font-family:'IBM Plex Sans',-apple-system,sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:#0F62FE;color:#fff;padding:2px 10px;border-radius:20px;}
+.tn-links{display:flex;align-items:center;gap:0;overflow-x:auto;scrollbar-width:none;}
+.tn-links::-webkit-scrollbar{display:none;}
+.tn-links a{font-family:'IBM Plex Sans',-apple-system,sans-serif;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#6B779A;padding:6px 14px;border-bottom:2px solid transparent;white-space:nowrap;transition:color .12s;}
+.tn-links a:hover{color:#0043CE;text-decoration:none;}
+.tn-links a.active{color:#0F62FE;border-bottom-color:#0F62FE;background:rgba(15,98,254,.08);}
+.tn-sep{color:#C8CEDD;padding:0 4px;user-select:none;}
+.tn-right{font-family:'IBM Plex Sans',-apple-system,sans-serif;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#6B779A;white-space:nowrap;flex-shrink:0;}
+
+</style>
+<style id="nav-unify">
+.topnav{position:sticky;top:0;z-index:400;box-sizing:border-box;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);border-top:3px solid #0F62FE;border-bottom:1px solid #DDE1EC;height:48px;padding:0 24px;gap:16px;display:flex;align-items:center;justify-content:space-between;}
+.topnav .tn-left{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.topnav .tn-ibm{font-family:'IBM Plex Sans',-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:20px;font-weight:700;color:#0F62FE;letter-spacing:-.5px;}
+.topnav .tn-div{width:1px;height:18px;background:#C8CEDD;}
+.topnav .tn-title{font-family:'IBM Plex Sans',-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#6B779A;}
+.topnav .tn-badge{font-family:'IBM Plex Sans',-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:#0F62FE;color:#fff;padding:2px 10px;border-radius:20px;}
+.topnav .tn-links{display:flex;align-items:center;gap:0;overflow-x:auto;scrollbar-width:none;min-width:0;}
+.topnav .tn-links::-webkit-scrollbar{display:none;}
+.topnav .tn-links a{font-family:'IBM Plex Sans',-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:9.5px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:#6B779A;padding:6px 8px;border-bottom:2px solid transparent;white-space:nowrap;text-decoration:none;transition:color .12s;}
+.topnav .tn-links a:hover{color:#0043CE;text-decoration:none;}
+.topnav .tn-links a.active{color:#0F62FE;border-bottom-color:#0F62FE;background:rgba(15,98,254,.08);}
+.topnav .tn-links a.soon{opacity:.4;pointer-events:none;cursor:default;}
+.topnav .tn-sep{color:#C8CEDD;padding:0 1px;user-select:none;}
+.topnav .tn-sep.tn-grp{padding:0 8px;}
+.topnav .tn-right{display:none;}
+@media(max-width:1100px){.topnav{padding:0 14px;}.topnav .tn-title{display:none;}}
+</style>
+<style id="nav-unify-p2">
+.topnav .tn-right{display:flex;align-items:center;flex-shrink:0;}
+</style>
+
+<style id="ed2-timeline">
+.etl-wrap{max-width:1040px;margin:0 auto;padding:0 28px;font-family:'IBM Plex Sans','Helvetica Neue',Arial,sans-serif;}
+.etl-card{background:#fff;border:1px solid #DDE1EC;border-radius:6px;padding:20px 22px;}
+.etl-hdr{display:flex;align-items:center;gap:12px;margin-bottom:6px;}
+.etl-hdr .n{font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;background:#0F62FE;color:#fff;padding:3px 10px;border-radius:2px;}
+.etl-hdr .t{font-size:18px;font-weight:700;color:#161C2D;}
+.etl-hdr .r{flex:1;height:1px;background:linear-gradient(90deg,rgba(0,67,206,.25),transparent);}
+.etl-sub{font-size:12px;color:#6B779A;margin-bottom:14px;}
+.etl-legend{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#6B779A;}
+.etl-legend span::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--c);}
+.etl-div{display:flex;align-items:center;gap:12px;margin:6px 0 14px;}
+.etl-div b{font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:3px 10px;border-radius:2px;color:#fff;background:#3A4460;white-space:nowrap;}
+.etl-div.ed2 b{background:#0F62FE;}
+.etl-div.ahead b{background:#B45309;}
+.etl-div i{flex:1;height:1px;background:#DDE1EC;}
+.etl-div em{font-style:normal;font-size:11px;color:#6B779A;white-space:nowrap;}
+.etl-row{display:grid;grid-template-columns:78px 14px 1fr;gap:12px;position:relative;padding-bottom:14px;}
+.etl-row::before{content:'';position:absolute;left:84px;top:14px;bottom:-2px;width:1px;background:#C8CEDD;}
+.etl-row:last-child::before{display:none;}
+.etl-d{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0043CE;padding-top:2px;text-align:right;}
+.etl-dot{width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--c);margin-top:3px;position:relative;z-index:1;}
+.etl-h{font-weight:600;font-size:13.5px;color:#161C2D;line-height:1.35;}
+.etl-h .tg{display:inline-block;font-size:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:2px 7px;border-radius:2px;color:#fff;background:var(--c);vertical-align:middle;margin-left:6px;}
+.etl-t{font-size:12.5px;color:#3A4460;margin-top:2px;}
+.etl-row.new .etl-h::after{content:'NEW';font-size:8px;font-weight:700;letter-spacing:.14em;color:#0F62FE;border:1px solid #0F62FE;border-radius:2px;padding:1px 5px;margin-left:8px;vertical-align:middle;}
+.etl-row.ahead .etl-dot{border-style:dashed;}
+.etl-more{font-size:12px;margin-top:6px;}
+@media(max-width:600px){.etl-wrap{padding:0 14px;}.etl-row{grid-template-columns:62px 12px 1fr;gap:8px;}.etl-row::before{left:68px;}}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="tn-left"><span class="tn-ibm">IBM</span><span class="tn-div"></span><span class="tn-title">SS&amp;C Account Newsletter</span><span class="tn-badge">Edition 2</span></div>
+  <div class="tn-links">
+    <a href="ssc-technologies-account-newsletter-2026-12-14.html">One-Pager</a>
+    <span class="tn-sep">·</span>
+    <a href="ed2-phase1.html">Phase 1 · Radar</a>
+    <span class="tn-sep">·</span>
+    <a href="ed2-phase2.html" class="active">Phase 2 · Intel</a>
+    <span class="tn-sep">·</span>
+    <a href="ed2-phase2.html#timeline">Timeline</a>
+    <span class="tn-sep">·</span>
+    <a href="ed2-phase3.html">Phase 3 · Accounts</a>
+    <span class="tn-sep">·</span>
+    <a href="ed2-phase4.html">Phase 4 · Contacts</a>
+  </div>
+  <div class="tn-right"><div class="acct-dropdown" id="acctDropdown" style="display:inline-block;margin-left:8px;">
+      <div class="acct-dropdown-btn" id="acctDropdownBtn" onclick="toggleDropdown()">Jump to <span class="acct-dropdown-chevron">▾</span></div>
+      <div class="acct-dropdown-menu" id="acctDropdownMenu">
+        <a href="#top" class="cover-link">↑ Cover</a>
+        <a href="#timeline">Timeline</a>
+        <div class="dd-group-lbl">Account</div>
+        <a href="#ssc">SS&amp;C Technologies</a>
+      </div>
+    </div></div>
+</nav>
+
+<div class="cover-page" id="top">
+  <div class="cover-hero">
+    <div class="cover-sidebar">
+      <div class="cover-ibm-word">IBM</div>
+      <div class="cover-title">SS&amp;C<br>Account Brief</div>
+      <div class="cover-meta">Standalone account · NASDAQ: SSNC<br>Dec 14, 2026 · Updates Edition 1 (Nov 23)</div>
+      <div class="cover-edition">Phase 2 · Edition 2 · Deep Dive</div>
+    </div>
+    <div class="cover-signal-area">
+      <svg width="300" height="170" viewBox="0 0 300 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="148" cy="85" r="75" stroke="#0f62fe" stroke-width="1" stroke-dasharray="4 6" opacity="0.15"/>
+        <circle cx="148" cy="85" r="52" stroke="#0f62fe" stroke-width="1" stroke-dasharray="4 6" opacity="0.25"/>
+        <circle cx="148" cy="85" r="30" stroke="#0f62fe" stroke-width="1.5" opacity="0.38"/>
+        <circle cx="148" cy="85" r="11" fill="#0f62fe" opacity="0.1"/>
+        <circle cx="148" cy="85" r="4" fill="#0f62fe" opacity="0.65"/>
+        <line x1="148" y1="85" x2="218" y2="28" stroke="#0f62fe" stroke-width="1.5" opacity="0.45"/>
+        <circle cx="200" cy="48" r="4" fill="#0f62fe" opacity="0.85"/>
+        <circle cx="178" cy="112" r="3" fill="#0f62fe" opacity="0.6"/>
+        <circle cx="122" cy="63" r="2.5" fill="#0f62fe" opacity="0.5"/>
+        <rect x="252" y="122" width="7" height="28" rx="1" fill="#0f62fe" opacity="0.22"/>
+        <rect x="264" y="112" width="7" height="38" rx="1" fill="#0f62fe" opacity="0.38"/>
+        <rect x="276" y="100" width="7" height="50" rx="1" fill="#0f62fe" opacity="0.55"/>
+        <rect x="288" y="85" width="7" height="65" rx="1" fill="#0f62fe" opacity="0.78"/>
+        <text x="16" y="162" font-family="'IBM Plex Mono',monospace" font-size="8" fill="#0f62fe" opacity="0.38" letter-spacing="2" font-weight="700">INTEL · SIGNAL · ACTIVE · DEC 14 2026</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="cover-body">
+    <div class="cover-col cover-col-l">
+      <span class="cover-section-lbl">Top Plays — Dec 14, 2026</span>
+      <div class="top-play-card">
+        <div class="top-play-num">01</div>
+        <div>
+          <div class="top-play-company">SS&amp;C — AI governance across internal agents</div>
+          <div class="top-play-signal">Engage — SS&amp;C now says 20+ organizations picked WorkHQ and it runs 1,100+ agentic workflows on itself (Dec 10, 4 days ago); its own survey says only 43% of firms apply AI governance consistently <em>Play: watsonx.governance.</em></div>
+          <div class="top-play-badges"><span class="acct-brand-badge br-dai">Data &amp; AI</span></div>
+        </div>
+      </div>
+      <div class="top-play-card">
+        <div class="top-play-num">02</div>
+        <div>
+          <div class="top-play-company">SS&amp;C — data trail for new mandates and regions</div>
+          <div class="top-play-signal">Engage — Toroa Fund (Nov 30, 14 days ago) and a Thailand registry licence (Dec 2, 12 days ago) add new regulated footprints; management is open to a large acquisition <em>Play: data lineage (Manta, Knowledge Catalog).</em></div>
+          <div class="top-play-badges"><span class="acct-brand-badge br-dai">Data &amp; AI</span></div>
+        </div>
+      </div>
+      <div class="top-play-card">
+        <div class="top-play-num">03</div>
+        <div>
+          <div class="top-play-company">SS&amp;C — run-cost and observability</div>
+          <div class="top-play-signal">Engage — refinancing closed Nov 6 (38 days ago); about $107M of net interest a quarter; 39.9% EBITDA margin to protect; stock about 14% below its Oct 22 close <em>Play: Instana, Concert, Turbonomic.</em></div>
+          <div class="top-play-badges"><span class="acct-brand-badge br-auto">Automation</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="cover-col">
+      <span class="cover-section-lbl">Quick Plays — Immediate Actions</span>
+      <table class="qp-table">
+        <thead><tr><th>Account</th><th>Play</th><th>Signal</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><a href="#ssc" class="qp-acct">SS&amp;C</a><div><span class="qp-badge b-engage">Engage</span></div></td>
+            <td><div class="qp-play">WorkHQ 20+ customers and FedRAMP Class D (Dec 10); 1,100+ internal workflows; Q4 results about Feb 3–4 (unconfirmed)<br>watsonx.governance SaaS — an independent record of what internal agents and models do across providers. Estimate $200K–$450K/yr, unvalidated.</div></td>
+            <td><span class="acct-brand-badge br-dai" style="font-size:8px;padding:2px 6px;">Data &amp; AI</span></td>
+          </tr>
+          <tr>
+            <td><a href="#ssc" class="qp-acct">SS&amp;C</a><div><span class="qp-badge b-engage">Engage</span></div></td>
+            <td><div class="qp-play">New footprints in New Zealand and Thailand; large mandates and a possible big deal mean new data to onboard<br>Data lineage — audit trail from source to report. Estimate $600K–$1.5M, unvalidated.</div></td>
+            <td><span class="acct-brand-badge br-dai" style="font-size:8px;padding:2px 6px;">Data &amp; AI</span></td>
+          </tr>
+          <tr>
+            <td><a href="#ssc" class="qp-acct">SS&amp;C</a><div><span class="qp-badge b-engage">Engage</span></div></td>
+            <td><div class="qp-play">Financing closed Nov 6; margin and run-cost stay in focus after the stock fell<br>Instana, Concert, Turbonomic — observability and cost control for client-facing platforms. Estimate $300K–$800K, unvalidated.</div></td>
+            <td><span class="acct-brand-badge br-auto" style="font-size:8px;padding:2px 6px;">Automation</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="cover-pill-nav">
+    <span class="cover-pill-lbl">Jump</span>
+    <a href="#timeline" class="cover-pill">Timeline</a>
+    <a href="#ssc" class="cover-pill">SS&amp;C Technologies</a>
+  </div>
+</div>
+
+<div id="timeline" style="padding:32px 0 8px;scroll-margin-top:60px;">
+<div class="etl-wrap"><div class="etl-card">
+<div class="etl-hdr"><span class="n">Timeline</span><span class="t">Oct 13 to Dec 15, and what is next</span><span class="r"></span></div>
+<div class="etl-sub">One line per event. Entries marked NEW were not in Edition 1 (compiled Nov 23, 2026). Dates and facts are from SS&amp;C releases, filings and third-party summaries as noted in Phase 2.</div>
+<div class="etl-legend"><span style="--c:#006644">Win</span><span style="--c:#B45309">Financing</span><span style="--c:#0F62FE">AI</span><span style="--c:#5A189A">Results</span><span style="--c:#6B779A">Market data</span><span style="--c:#8D96B0">Content</span><span style="--c:#006644">Expansion</span><span style="--c:#8D96B0">Insider / filing</span><span style="--c:#B45309">Upcoming</span></div>
+<div class="etl-div "><b>Edition 1 window</b><i></i><em>Oct 13 – Nov 23</em></div>
+<div class="etl-row" style="--c:#006644"><div class="etl-d">Oct 13</div><div class="etl-dot"></div><div><div class="etl-h">Thornburg selects SS&amp;C for its ETF share class structure<span class="tg">Win</span></div><div class="etl-t">Announced the same day as the October GlobeOp indices.</div></div></div>
+<div class="etl-row" style="--c:#0F62FE"><div class="etl-d">Oct 14</div><div class="etl-dot"></div><div><div class="etl-h">SS&amp;C AI survey: governance and ROI are the scaling gap<span class="tg">AI</span></div><div class="etl-t">148 leaders surveyed at SS&amp;C Deliver. Only 43% say AI governance is applied consistently; 48% expect agents in over a quarter of workflows within three years.</div></div></div>
+<div class="etl-row" style="--c:#8D96B0"><div class="etl-d">Oct 15</div><div class="etl-dot"></div><div><div class="etl-h">Intralinks report on PE due diligence<span class="tg">Content</span></div><div class="etl-t">"As Execution Costs Rise, Faster, Better Due Diligence Is Key to PE Deals."</div></div></div>
+<div class="etl-row" style="--c:#5A189A"><div class="etl-d">Oct 22</div><div class="etl-dot"></div><div><div class="etl-h">Q3 2026 results and raised guidance<span class="tg">Results</span></div><div class="etl-t">Adjusted revenue $1,691.1M (+7.8%), record EBITDA $674.8M (39.9% margin), EPS $1.78 (+14.8%). Stock closed $89.54; Q4 organic guided to about 4%.</div></div></div>
+<div class="etl-row" style="--c:#6B779A"><div class="etl-d">Oct 23</div><div class="etl-dot"></div><div><div class="etl-h">Stock falls about 7.3%<span class="tg">Market data</span></div><div class="etl-t">Reaction to the Q4 outlook, the WIT slowdown and the refinancing.</div></div></div>
+<div class="etl-row" style="--c:#006644"><div class="etl-d">Oct 27</div><div class="etl-dot"></div><div><div class="etl-h">Capital Group expands to Blue Sky Administration<span class="tg">Win</span></div><div class="etl-t">Fifth major asset manager to choose SS&amp;C for Blue Sky in 2026; over 40 years of relationship.</div></div></div>
+<div class="etl-row" style="--c:#B45309"><div class="etl-d">Nov 2</div><div class="etl-dot"></div><div><div class="etl-h">Term-loan and revolver upsizes launched<span class="tg">Financing</span></div><div class="etl-t">$240M Term A-9, $400M revolver upsize and a $500M Term B-8 launch (later borrowed at $750M).</div></div></div>
+<div class="etl-row" style="--c:#B45309"><div class="etl-d">Nov 5</div><div class="etl-dot"></div><div><div class="etl-h">$1.05B 2.75% convertible notes due 2031 priced<span class="tg">Financing</span></div><div class="etl-t">Upsized offering; about $100M concurrent buyback at $79.57. Closed Nov 6 at $1.2B including the option.</div></div></div>
+<div class="etl-row" style="--c:#8D96B0"><div class="etl-d">Nov 5</div><div class="etl-dot"></div><div><div class="etl-h">Intralinks LP survey with Reuters Insights<span class="tg">Content</span></div><div class="etl-t">400 professionals, 370 of them LPs and allocators.</div></div></div>
+<div class="etl-row new" style="--c:#8D96B0"><div class="etl-d">Nov 9</div><div class="etl-dot"></div><div><div class="etl-h">8-K and Form 10-Q filed<span class="tg">Insider / filing</span></div><div class="etl-t">Final financing terms: $1.2B converts, $750M Term B-8, $112.8M capped call (cap $139.25).</div></div></div>
+<div class="etl-row" style="--c:#6B779A"><div class="etl-d">Nov 12</div><div class="etl-dot"></div><div><div class="etl-h">GlobeOp indices for October<span class="tg">Market data</span></div><div class="etl-t">Hedge fund performance -2.18%; capital movement +0.52%.</div></div></div>
+<div class="etl-row" style="--c:#006644"><div class="etl-d">Nov 18</div><div class="etl-dot"></div><div><div class="etl-h">Dividend declared; Middle Office Service of the Year<span class="tg">Win</span></div><div class="etl-t">$0.30 per share. Award from the US Private Equity Wire Awards 2026 (SS&amp;C social post).</div></div></div>
+<div class="etl-row" style="--c:#6B779A"><div class="etl-d">Nov 20</div><div class="etl-dot"></div><div><div class="etl-h">GlobeOp Forward Redemption Indicator<span class="tg">Market data</span></div><div class="etl-t">November notifications: 2.31%.</div></div></div>
+<div class="etl-div ed2"><b>Edition 2 · new</b><i></i><em>Nov 23 – Dec 14</em></div>
+<div class="etl-row new" style="--c:#006644"><div class="etl-d">Nov 30</div><div class="etl-dot"></div><div><div class="etl-h">Toroa Fund (New Zealand) chooses SS&amp;C GlobeOp<span class="tg">Win</span></div><div class="etl-t">Māori-focused private credit fund; one of SS&amp;C's first NZ private markets fund administration relationships. SSNC closed down 2.3% the next session.</div></div></div>
+<div class="etl-row new" style="--c:#8D96B0"><div class="etl-d">Dec 1</div><div class="etl-dot"></div><div><div class="etl-h">Bill Stone at the UBS Global Technology and AI Conference<span class="tg">Insider / filing</span></div><div class="etl-t">Only the transcript header was retrievable; remarks not verified.</div></div></div>
+<div class="etl-row new" style="--c:#006644"><div class="etl-d">Dec 2</div><div class="etl-dot"></div><div><div class="etl-h">Thailand SEC licence for unit registry and transfer agency<span class="tg">Expansion</span></div><div class="etl-t">Covers Thai mutual funds (over 6 trillion baht in assets in 2025). No financial impact disclosed.</div></div></div>
+<div class="etl-row new" style="--c:#0F62FE"><div class="etl-d">Dec 8</div><div class="etl-dot"></div><div><div class="etl-h">Blue Prism named a Leader in QKS Group SPARK Matrix<span class="tg">AI</span></div><div class="etl-t">Intelligent Process Orchestration, 2026. Via a market-data summary; report not opened.</div></div></div>
+<div class="etl-row new" style="--c:#006644"><div class="etl-d">Dec 9</div><div class="etl-dot"></div><div><div class="etl-h">Black Diamond sponsored model program<span class="tg">Win</span></div><div class="etl-t">Models from ALPS Advisors, Fidelity, Franklin Templeton, Invesco, Vanguard and others; no-cost trading and rebalancing for fully invested accounts.</div></div></div>
+<div class="etl-row new" style="--c:#8D96B0"><div class="etl-d">Dec 9</div><div class="etl-dot"></div><div><div class="etl-h">CEO Bill Stone exercises 300,000 options<span class="tg">Insider / filing</span></div><div class="etl-t">Form 4: options at $29.25 vested in 2020. The summary I read shows an exercise, not a sale.</div></div></div>
+<div class="etl-row new" style="--c:#0F62FE"><div class="etl-d">Dec 10</div><div class="etl-dot"></div><div><div class="etl-h">WorkHQ: 20+ organizations, FedRAMP Class D<span class="tg">AI</span></div><div class="etl-t">First external customer count. WorkHQ and AI Gateway certified; 1,100+ internal workflows, 200+ agents, 70 digital workers.</div></div></div>
+<div class="etl-row new" style="--c:#6B779A"><div class="etl-d">Dec 11</div><div class="etl-dot"></div><div><div class="etl-h">GlobeOp indices; stock quote $76.63<span class="tg">Market data</span></div><div class="etl-t">November hedge fund performance +0.54%; December inflows +0.38%, the tenth positive month. Quote is the latest found, not a confirmed close.</div></div></div>
+<div class="etl-div ahead"><b>Ahead</b><i></i><em>Dates to watch</em></div>
+<div class="etl-row ahead" style="--c:#B45309"><div class="etl-d">Dec 15</div><div class="etl-dot"></div><div><div class="etl-h">Dividend payment, $0.30 per share (tomorrow)<span class="tg">Upcoming</span></div><div class="etl-t">Declared Nov 18; ex-dividend Dec 1.</div></div></div>
+<div class="etl-row ahead" style="--c:#B45309"><div class="etl-d">Jan 14, 2027</div><div class="etl-dot"></div><div><div class="etl-h">Next GlobeOp indices<span class="tg">Upcoming</span></div><div class="etl-t">Hedge Fund Performance and Capital Movement Indexes.</div></div></div>
+<div class="etl-row ahead" style="--c:#B45309"><div class="etl-d">Feb 3–4, 2027</div><div class="etl-dot"></div><div><div class="etl-h">Q4 and full-year results (estimate)<span class="tg">Upcoming</span></div><div class="etl-t">Third-party calendars say Feb 3 (ChartMill) or Feb 4 (StockInvest); SS&amp;C has not confirmed. 51–52 days out.</div></div></div>
+<div class="etl-row ahead" style="--c:#B45309"><div class="etl-d">Sep 30, 2027</div><div class="etl-dot"></div><div><div class="etl-h">Original maturity of the $2.0B 5.500% notes<span class="tg">Upcoming</span></div><div class="etl-t">The refinancing was meant to retire these. Redemption not confirmed.</div></div></div>
+</div></div>
+</div>
+
+<div class="page" id="ssc" data-brands="data-ai automation">
+  <div class="acct-header-row">
+    <div class="acct-logo-cell"><img src="assets/logos/ssc.png" alt="SS&amp;C" class="acct-logo" onerror="this.style.display='none'"></div>
+    <div class="acct-header-text">
+      <div class="acct-se-horizon">SS&amp;C Account Newsletter · Dec 14, 2026 · Edition 2 · Standalone account</div>
+      <div class="acct-name-large">SS&amp;C Technologies</div>
+      <div class="acct-date-line">Oct 13 – Dec 14, 2026 · NASDAQ: SSNC · Financial services and healthcare software and services · Windsor, CT HQ · Brands: GlobeOp, GIDS, Advent, Intralinks, Health, Blue Prism</div>
+      <div class="acct-brand-row">
+        <span class="acct-brand-lbl">IBM Play</span>
+        <span class="acct-brand-badge br-dai">Data &amp; AI</span>
+        <span class="acct-brand-badge br-auto">Automation</span>
+        <span class="tier-badge tier-engage">Engage</span>
+      </div>
+      <div class="acct-date-line"><strong>Account owner:</strong> not assigned · In CRM at account level, high buyer intent (Sales Navigator, read Nov 23; not re-checked) · no IBM relationship found publicly</div>
+    </div>
+  </div>
+  <div class="pulse-row">
+    <span class="lbl">This Week</span>
+    <span class="pulse-text">Engage — WorkHQ customer count announced Dec 10 (4 days ago); GlobeOp indices Dec 11 (3 days ago); $0.30 dividend pays tomorrow (Dec 15); no SS&amp;C release found after Dec 11</span>
+  </div>
+  <hr class="dashed-div">
+  <div class="signals-section">
+    <div class="section-lbl-row"><span class="section-lbl">New since Edition 1 — Nov 23 to Dec 14, 2026</span></div>
+    <div class="bullets-grid">
+      <div class="bullet-item"><strong>Refinancing, final terms (8-K filed Nov 9, 35 days ago):</strong> $1.2B of 2.75% converts due 2031 including the $150M option (Edition 1 had $1.05B); a $240M Term A-9; a $750M Term B-8 at SOFR + 2.00% due May 9, 2031 (Edition 1 had $500M); a $400M revolver upsize. The capped call cost $112.8M with a $139.25 cap, and the conversion price is about $99.46. About $100M bought back about 1.3M shares at $79.57. The target is the $2.0B of 5.500% notes due Sep 30, 2027 (290 days). <em>Redemption is not confirmed, and the terms come from third-party filing summaries (The Filing Fool, TradingView, Terrain Labs), not the exhibits.</em></div>
+      <div class="bullet-item"><strong>Wins and expansion:</strong> Toroa Fund, a New Zealand private credit fund, chose SS&amp;C GlobeOp (Nov 30); SS&amp;C FinTech Services (Thailand) received an SEC licence for transfer agency and unit registry (Dec 2; Thai mutual funds held over 6 trillion baht in 2025); Black Diamond launched a sponsored model program with ALPS Advisors, Fidelity, Franklin Templeton, Invesco, Vanguard and others (Dec 9).</div>
+      <div class="bullet-item"><strong>AI (Dec 10, 4 days ago):</strong> 20+ organizations across North America, Latin America, EMEA and Asia-Pacific selected WorkHQ; WorkHQ and AI Gateway are FedRAMP Class D certified; internal use is 1,100+ workflows, 200+ agents and 70 digital workers. Customers are not named. Blue Prism was named a Leader in the QKS Group SPARK Matrix (Dec 8, reported via a market-data summary). Edition 1 said WorkHQ launched Apr 29; Blue Prism's blog says generally available since March with an Apr 28 broadcast, so treat late April as the public launch.</div>
+      <div class="bullet-item"><strong>Market data (Dec 11):</strong> GlobeOp's November hedge fund performance index was +0.54% gross; December capital movement was +0.38%, the tenth month of inflows in 2026. Stone called 2026 "turbulent". Stock: $77.13 on Dec 2, $78.46 on Dec 8, $77.64 on Dec 9, $76.75 on Dec 10 and a $76.63 quote on Dec 11 (not a confirmed close). Targets sit around $96.57 (MarketBeat), $98.56 (24/7 Wall St) and $101.93 (ChartMill), from different analyst sets.</div>
+      <div class="bullet-item"><strong>Insider and investor events:</strong> CEO Bill Stone exercised 300,000 options at $29.25 on Dec 9 (Form 4; an exercise, not a sale). Stone spoke at the UBS Global Technology and AI Conference on Dec 1, but only the transcript header was retrievable, so his remarks are not reported here.</div>
+      <div class="bullet-item"><strong>Unchanged from Edition 1:</strong> Q3 (Oct 22, 53 days ago) adjusted revenue $1,691.1M (+7.8%), EBITDA $674.8M, EPS $1.78, organic 5.2%; guidance of $6.736–6.776B revenue and $7.11–7.17 EPS; Q4 organic about 4%; Intelligent Automation &amp; Analytics -4.5% organic; net leverage 2.63x. No new quarterly data exists until Q4 results, estimated Feb 3 (ChartMill) or Feb 4 (StockInvest), 2027, 51–52 days out, not confirmed by SS&amp;C.</div>
+    </div>
+  </div>
+  <div class="hiring-section">
+    <div class="section-lbl-row"><span class="section-lbl lbl-hiring">Hiring Signals</span></div>
+    <div class="bullets-grid">
+      <div class="bullet-item hi-green">Carried from Edition 1: Sales Navigator (Nov 23) flagged "Hiring on LinkedIn" with 19 senior leadership hires, and AI governance, enterprise architecture and cloud infrastructure titles. Not re-checked for Edition 2, and no job postings were opened.</div>
+    </div>
+  </div>
+  <div class="meta-rows">
+    <div class="meta-row">
+      <span class="lbl">Thesis</span>
+      <span class="meta-value-italic">SS&amp;C grows by landing very large service contracts and by buying companies, while selling AI governance to its own clients. Since Edition 1 it has put a number on WorkHQ (20+ customers) and on its own agent use (1,100+ workflows), which raises the bar for proving those agents are governed. New regional footprints add data to onboard, and a stock about 14% off its Oct 22 close keeps margin and run-cost in focus. IBM's openers are watsonx.governance first, data lineage second and observability third. None of this is confirmed with SS&amp;C; test it in discovery.</span>
+    </div>
+  </div>
+  <div class="linkedin-row">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="#0a66c2" style="flex-shrink:0;"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    <div class="li-text"><strong>Suggested Search:</strong> SS&amp;C Technologies + Chief Information Officer, Chief Technology Officer, Chief AI Officer, Head of AI Governance, SVP Enterprise Architecture, SVP Infrastructure and Operations, General Manager Intelligent Automation and Analytics</div>
+  </div>
+  <div class="dark-grid">
+    <div class="grid-col-left">
+      <div class="grid-label"><span class="grid-chevron">&raquo;</span><span class="grid-label-text">Why Now?</span></div>
+      <ul>
+        <li><strong>The AI claim now has numbers:</strong> 20+ WorkHQ customers and 1,100+ internal workflows are public (Dec 10). Anyone asked to evidence governance of those agents faces a question IBM can help answer.</li>
+        <li><strong>The stock has not recovered:</strong> about $76.63 against $89.54 on Oct 22. Q4 organic is guided to about 4%, so the next large wins and the Feb 3–4 results matter.</li>
+        <li><strong>New regulated footprints:</strong> New Zealand (Toroa) and Thailand add regional data and controls to stand up, plus a sponsored model program in Black Diamond.</li>
+        <li><strong>Deals are possible:</strong> management is open to a large acquisition ("we don't dabble"); none announced through Dec 14. Each deal adds systems and data to merge.</li>
+      </ul>
+    </div>
+    <div class="grid-col-mid">
+      <div class="grid-label"><span class="grid-chevron">&raquo;</span><span class="grid-label-text">The Problem</span></div>
+      <ul>
+        <li>SS&amp;C sells governed AI to regulated clients, so its own agents (1,100+ workflows) must meet the same bar, across several model providers.</li>
+        <li>Fund accounting, transfer agency and regulatory reporting need a clear trail from source data to the number a client sees; new clients, regions and acquired companies break that trail.</li>
+        <li>Services revenue (85.7% of Q3) runs on large shared platforms, where outages and slow onboarding hit margin directly.</li>
+        <li>Interest of about $107M a quarter and a 40% margin target leave little room for new cost without a clear return.</li>
+      </ul>
+    </div>
+    <div class="grid-col-right">
+      <div class="grid-label"><span class="grid-chevron">&raquo;</span><span class="grid-label-text">Key Personas</span></div>
+      <div class="contact-entry"><div class="contact-name">Chief Information Officer</div><div class="contact-role">Owns internal platforms and run-cost</div><div class="contact-hook">Instana, Concert, Turbonomic: run-cost</div></div>
+      <div class="contact-entry"><div class="contact-name">Head of AI Governance / Chief AI Officer</div><div class="contact-role">Sets rules for internal agents and models</div><div class="contact-hook">watsonx.governance: record every agent</div></div>
+      <div class="contact-entry"><div class="contact-name">SVP Enterprise Architecture / Data</div><div class="contact-role">Owns data flows across acquired companies</div><div class="contact-hook">Data lineage: audit trail</div></div>
+    </div>
+    <div class="play-li-row">
+      <div class="ibm-play-bar-full">
+        <div class="play-bar-header">
+          <div class="play-bar-left">
+            <div class="play-bar-label"><span class="grid-chevron">&raquo;</span><span class="play-bar-label-text">IBM Sales Play</span></div>
+            <div class="play-main-text">IBM watsonx.governance + IBM data lineage</div>
+            <div class="play-supporting-text"><strong>Supporting:</strong> IBM Instana, Concert and Turbonomic (observability and cost control for client-facing platforms)</div>
+          </div>
+          <div class="play-bar-right">
+            <span class="play-meta-tier t-engage">Engage</span>
+            <div class="play-meta-window">Engage — WorkHQ numbers announced Dec 10 (4 days ago); Q3 reported Oct 22 (53 days ago); Q4 results estimated Feb 3–4, 2027 (51–52 days), unconfirmed</div>
+            <div class="play-meta-entry"><strong>Entry:</strong> Head of AI Governance → CIO → SVP Enterprise Architecture / Data</div>
+          </div>
+        </div>
+        <div class="play-detail-grid">
+          <div class="play-detail-col">
+            <div class="play-rank-badge"><span class="play-rank-num r1">1</span><span class="play-rank-lbl r1">Best Play</span></div>
+            <div class="play-detail-name">IBM watsonx.governance (Internal Agent Record)</div>
+            <div class="play-detail-hook">Prove your own agents are governed</div>
+            <div class="play-detail-body"><strong>A list of every model and agent, with a record of what it did.</strong> Works across model providers, so it supports SS&amp;C's own 1,100+ workflows and can be tested on a small group first. SS&amp;C also sells AI Gateway, so position IBM as the independent record for internal use, and expect the competitor question.</div>
+          </div>
+          <div class="play-detail-col">
+            <div class="play-rank-badge"><span class="play-rank-num">2</span><span class="play-rank-lbl">Play 2</span></div>
+            <div class="play-detail-name">IBM Data Lineage (Manta, Knowledge Catalog)</div>
+            <div class="play-detail-hook">Trace data from source to client report</div>
+            <div class="play-detail-body">Shows where each figure in fund administration and regulatory reporting came from, and speeds up onboarding of a new client's, region's or acquired company's data. Confirm which data tools SS&amp;C already uses.</div>
+          </div>
+          <div class="play-detail-col">
+            <div class="play-rank-badge"><span class="play-rank-num">3</span><span class="play-rank-lbl">Play 3</span></div>
+            <div class="play-detail-name">IBM Instana, Concert, Turbonomic (Run-Cost)</div>
+            <div class="play-detail-hook">Keep platforms fast without adding cost</div>
+            <div class="play-detail-body">Watches the large shared platforms behind fund and investor servicing and trims cloud and server spend. A later conversation behind the governance opener; check existing tooling first.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="lower-section">
+    <div class="lower-row">
+      <span class="lbl lbl-dark">Do This Now</span>
+      <span class="action-text">1. Check the IBM install base and read the CRM history; the account is In CRM. 2. Open on SS&amp;C's own Dec 10 numbers: 20+ WorkHQ customers and 1,100+ internal workflows. 3. Aim for a first meeting before Q4 results (estimated Feb 3–4). 4. Lead with watsonx.governance; add data lineage after. 5. Before quoting, confirm the financing terms against the 8-K exhibits, and read the Dec 1 UBS transcript in full.</span>
+    </div>
+    <div class="lower-row">
+      <span class="lbl lbl-muted">What to Say</span>
+      <span class="talk-track-text">"You told the market 20+ organizations picked WorkHQ and that you run 1,100+ agentic workflows on yourselves. How do you evidence governance of those agents to an auditor, across the model providers you use? IBM helps with that, and with the data trail behind it. Could we take 30 minutes with your technology and AI teams?"</span>
+    </div>
+  </div>
+  <div class="sources-row">
+    <span class="lbl lbl-muted">Sources</span>
+    <div class="sources-links">
+      <a href="https://investor.ssctech.com/news-events/news-releases" target="_blank" rel="noopener">SS&amp;C IR news releases</a><span class="src-sep">·</span>
+      <a href="https://markets.financialcontent.com/wedbush/article/bizwire-2026-12-10-ss-and-c-workhq-gains-momentum-as-regulated-enterprises-advance-toward-agentic-ai" target="_blank" rel="noopener">WorkHQ release, Dec 10</a><span class="src-sep">·</span>
+      <a href="https://www.nasdaq.com/press-release/ssc-globeop-hedge-fund-performance-index-and-capital-movement-index-2026-12-11" target="_blank" rel="noopener">GlobeOp indices, Dec 11</a><span class="src-sep">·</span>
+      <a href="https://finance.yahoo.com/small-business/articles/zealand-toroa-fund-chooses-ss-220000489.html" target="_blank" rel="noopener">Toroa Fund, Nov 30</a><span class="src-sep">·</span>
+      <a href="http://www.afp.com/en/infos/ssc-expands-unit-registry-and-transfer-agency-business-thailand" target="_blank" rel="noopener">Thailand licence</a><span class="src-sep">·</span>
+      <a href="https://www.stocktitan.net/news/SSNC/ss-c-black-diamond-expands-model-marketplace-with-asset-manager-gtka4rbomb1u.html" target="_blank" rel="noopener">Black Diamond program</a><span class="src-sep">·</span>
+      <a href="https://www.thefilingfool.com/filing/0001193125-26-452749" target="_blank" rel="noopener">8-K summary</a><span class="src-sep">·</span>
+      <a href="https://www.tradingview.com/news/tradingview:583ed8c8bc5e5:0-ss-c-completes-1-2-billion-convertible-notes-offering-and-adds-1-39-billion-in-loans" target="_blank" rel="noopener">TradingView</a><span class="src-sep">·</span>
+      <a href="https://www.stocktitan.net/sec-filings/SSNC/form-4-ss-c-technologies-holdings-inc-insider-trading-activity-11aea959c0a2.html" target="_blank" rel="noopener">Stone Form 4</a><span class="src-sep">·</span>
+      <a href="https://www.marketwatch.com/investing/stock/ssnc" target="_blank" rel="noopener">MarketWatch SSNC</a><span class="src-sep">·</span>
+      <a href="https://www.chartmill.com/stock/quote/SSNC/profile" target="_blank" rel="noopener">ChartMill</a><span class="src-sep">·</span>
+      <a href="https://investor.ssctech.com/news-releases/news-release-details/ssc-technologies-releases-q3-2026-financial-results" target="_blank" rel="noopener">Q3 2026 release</a><span class="src-sep">·</span>
+      <a href="https://investor.ssctech.com/static-files/5d7670fe-d84a-4d22-a6d7-627c5cb3a725" target="_blank" rel="noopener">Form 10-Q</a><span class="src-sep">·</span>
+      <a href="https://www.ssctech.com/" target="_blank" rel="noopener">ssctech.com</a>
+    </div>
+  </div>
+</div>
+
+<footer style="margin-top:60px; padding:32px 0 48px; border-top:1px solid #E2E8F0; text-align:center; color:#64748B; font-size:12px; line-height:1.6;">
+  <div><strong>SS&amp;C Account Newsletter · Edition 2 · December 14, 2026</strong></div>
+  <div>Standalone account brief · Not part of the IBM SF Intel Brief territory series</div>
+  <div style="margin-top:8px; font-size:11px; color:#94A3B8;">Built with IBM Bob · All IBM angles are hypotheses to test in discovery · Financing and market data come largely from third-party summaries</div>
+</footer>
+
+<script>
+function toggleDropdown(){
+  var btn=document.getElementById('acctDropdownBtn'),menu=document.getElementById('acctDropdownMenu');
+  if(!btn||!menu)return;
+  var open=menu.classList.contains('open');
+  if(open){menu.classList.remove('open');btn.classList.remove('open');}else{menu.classList.add('open');btn.classList.add('open');}
+}
+document.addEventListener('click',function(e){
+  var dd=document.getElementById('acctDropdown');
+  if(dd&&!dd.contains(e.target)){
+    var menu=document.getElementById('acctDropdownMenu'),btn=document.getElementById('acctDropdownBtn');
+    if(menu)menu.classList.remove('open');if(btn)btn.classList.remove('open');
+  }
+});
+</script>
+</body>
+</html>

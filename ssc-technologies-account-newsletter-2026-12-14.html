@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SS&amp;C Technologies — Standalone Account Newsletter · Edition 2 · Dec 14, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --ground:#F4F6FA;--panel:#FFFFFF;--panel-2:#F0F2F7;
+  --rule:#DDE1EC;--rule-hi:#C8CEDD;--ink:#161C2D;--ink-mid:#3A4460;--ink-low:#6B779A;
+  --ibm:#0043CE;--ibm-deep:#0F62FE;--ibm-dim:rgba(0,67,206,.07);--ibm-line:rgba(0,67,206,.25);
+  --ok:#006644;--ok-dim:rgba(0,102,68,.08);--warn:#B45309;--warn-dim:rgba(180,83,9,.08);--bad:#C53030;--bad-dim:rgba(197,48,48,.07);
+  --radius:6px;
+  --font:'IBM Plex Sans','Helvetica Neue',Arial,sans-serif;
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font);font-size:14px;line-height:1.6;background:var(--ground);color:var(--ink);-webkit-font-smoothing:antialiased;}
+a{color:var(--ibm);text-decoration:none;}a:hover{text-decoration:underline;}
+
+/* NAV */
+.topnav{position:sticky;top:0;z-index:300;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);border-top:3px solid var(--ibm-deep);border-bottom:1px solid var(--rule);height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;gap:16px;}
+.tn-left{display:flex;align-items:center;gap:14px;}
+.tn-ibm{font-size:20px;font-weight:700;color:var(--ibm-deep);letter-spacing:-.5px;}
+.tn-title{font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-low);}
+.tn-badge{font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:var(--ibm-deep);color:#fff;padding:2px 10px;border-radius:20px;}
+.tn-links{display:flex;gap:2px;overflow-x:auto;}
+.tn-links a{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-low);padding:6px 8px;border-bottom:2px solid transparent;white-space:nowrap;}
+.tn-links a:hover{color:var(--ibm);text-decoration:none;border-bottom-color:var(--ibm-deep);}
+.tn-right{display:none;}
+.tn-div{width:1px;height:18px;background:var(--rule-hi);}
+.tn-sep{color:var(--rule-hi);padding:0 1px;user-select:none;}
+.tn-links{align-items:center;gap:0;scrollbar-width:none;min-width:0;}
+.tn-links::-webkit-scrollbar{display:none;}
+.tn-links a.active{color:var(--ibm-deep);border-bottom-color:var(--ibm-deep);background:rgba(15,98,254,.08);}
+.tn-left{flex-shrink:0;}
+
+/* LAYOUT */
+.wrap{max-width:1040px;margin:0 auto;padding:0 28px 40px;}
+section{margin-top:34px;scroll-margin-top:68px;}
+.sec-hdr{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.sec-num{font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;background:var(--ibm-deep);color:#fff;padding:3px 10px;border-radius:2px;}
+.sec-title{font-size:18px;font-weight:700;letter-spacing:-.2px;}
+.sec-rule{flex:1;height:1px;background:linear-gradient(90deg,var(--ibm-line),transparent);}
+.lbl{font-size:8.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-low);}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--radius);padding:18px 20px;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+@media(max-width:1100px){.topnav{padding:0 14px;}.tn-title{display:none;}}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr;}}
+@media(max-width:560px){.wrap{padding:0 14px 40px;}.card{overflow-x:auto;}th,td{padding:7px 6px;}table{font-size:12px;}}
+
+/* MASTHEAD */
+.mast{padding:38px 0 22px;border-bottom:1px solid var(--rule);}
+.mh-eye{font-size:9px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--ibm);display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.mh-eye::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--ibm-deep);display:inline-block;}
+.mh-title{font-weight:700;font-size:clamp(26px,3.6vw,38px);line-height:1.1;letter-spacing:-.6px;}
+.mh-title span{display:block;font-weight:400;color:var(--ink-low);font-size:.42em;letter-spacing:.1em;margin-top:8px;text-transform:uppercase;}
+.mh-sub{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-low);margin-top:14px;}
+.mh-lede{margin-top:16px;font-size:15px;color:var(--ink-mid);max-width:760px;}
+
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px;}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr);}}
+.kpi{background:var(--panel);border:1px solid var(--rule);border-top:2px solid var(--ibm-deep);border-radius:var(--radius);padding:14px 14px 12px;}
+.kpi-n{font-weight:600;font-size:24px;line-height:1.1;color:var(--ibm);}
+.kpi-l{font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-low);margin-top:6px;}
+.kpi-d{font-size:11px;color:var(--ink-mid);margin-top:4px;}
+
+/* BULLETS */
+ul.b{list-style:none;}
+ul.b li{position:relative;padding-left:16px;margin:7px 0;color:var(--ink-mid);}
+ul.b li::before{content:'▸';position:absolute;left:0;color:var(--ibm);font-size:10px;top:3px;}
+ul.b li b{color:var(--ink);font-weight:600;}
+
+/* TABLES */
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-low);text-align:left;font-weight:700;padding:8px 10px;border-bottom:1px solid var(--rule-hi);background:var(--panel-2);}
+td{padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink-mid);}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;}
+td b{color:var(--ink);}
+.up{color:var(--ok);font-weight:600;}.dn{color:var(--bad);font-weight:600;}.fl{color:var(--warn);font-weight:600;}
+
+/* TAGS */
+.tag{display:inline-block;font-size:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:2px 7px;border-radius:2px;color:#fff;vertical-align:middle;}
+.t-pos{background:var(--ok);}.t-neg{background:var(--bad);}.t-neu{background:var(--ink-low);}.t-ibm{background:var(--ibm-deep);}.t-warn{background:var(--warn);}
+
+/* TIMELINE */
+.tl{position:relative;padding-left:22px;}
+.tl::before{content:'';position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--rule-hi);}
+.tl-i{position:relative;padding:0 0 16px;}
+.tl-i::before{content:'';position:absolute;left:-21px;top:6px;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid var(--ibm-deep);}
+.tl-d{font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ibm);}
+.tl-h{font-weight:600;color:var(--ink);margin-top:1px;}
+.tl-t{color:var(--ink-mid);font-size:13px;}
+
+/* CALLOUTS */
+.angle{background:var(--ibm-dim);border:1px solid var(--ibm-line);border-radius:var(--radius);padding:14px 16px;}
+.angle .lbl{color:var(--ibm);margin-bottom:5px;}
+.note{background:var(--warn-dim);border:1px solid rgba(180,83,9,.3);border-radius:var(--radius);padding:12px 16px;color:var(--ink-mid);font-size:13px;}
+.note .lbl{color:var(--warn);margin-bottom:4px;}
+.quote{border-left:3px solid var(--ibm-deep);padding:4px 0 4px 14px;color:var(--ink-mid);font-style:italic;margin:10px 0;}
+.quote cite{display:block;font-style:normal;font-size:11px;color:var(--ink-low);margin-top:3px;}
+
+/* PRODUCT CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.chip{font-size:11px;border:1px solid var(--rule-hi);background:var(--panel-2);color:var(--ink-mid);padding:3px 10px;border-radius:20px;}
+
+/* BARS */
+.bars{display:flex;align-items:flex-end;gap:14px;height:170px;padding:0 6px;border-bottom:1px solid var(--rule-hi);}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;}
+.bar-v{font-size:11px;font-weight:600;color:var(--ink);margin-bottom:4px;}
+.bar-b{width:100%;background:var(--ibm-deep);border-radius:3px 3px 0 0;opacity:.55;}
+.bar.cur .bar-b{opacity:1;}
+.bar-l{display:flex;gap:14px;padding:6px 6px 0;}
+.bar-l div{flex:1;text-align:center;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-low);}
+.mix{display:flex;height:22px;border-radius:3px;overflow:hidden;margin:8px 0 6px;}
+.mix div{display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:600;color:#fff;}
+
+.src{font-size:12px;color:var(--ink-mid);}
+.src li{margin:5px 0;}
+.footer{text-align:center;font-size:10px;color:var(--ink-low);letter-spacing:.12em;text-transform:uppercase;padding:24px 28px;border-top:1px solid var(--rule);margin-top:30px;}
+
+@media print{.topnav{position:static;}body{background:#fff;}section{break-inside:avoid;}}
+
+/* COLLAPSIBLES */
+details{background:var(--panel);border:1px solid var(--rule);border-radius:var(--radius);margin-top:16px;}
+summary{cursor:pointer;padding:12px 20px;font-weight:600;font-size:13px;color:var(--ink);list-style:none;}
+summary::-webkit-details-marker{display:none;}
+summary::before{content:'+';display:inline-block;width:18px;color:var(--ibm);font-weight:700;}
+details[open]>summary::before{content:'\2212';}
+details[open]>summary{border-bottom:1px solid var(--rule);}
+details>.tl,details>.card,details>.grid2,details>div,details>ul,details>p{margin:16px 20px;}
+details>.card{border:0;padding:0;margin:16px 20px;}
+.mh-eye{margin-bottom:10px;}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="tn-left">
+    <span class="tn-ibm">IBM</span>
+    <span class="tn-div"></span>
+    <span class="tn-title">SS&amp;C Account Newsletter</span>
+    <span class="tn-badge">Edition 2</span>
+  </div>
+  <div class="tn-links">
+    <a href="ssc-technologies-account-newsletter-2026-12-14.html" class="active">One-Pager</a>
+    <span class="tn-sep">·</span>
+    <a href="ed2-phase1.html">Phase 1 · Radar</a>
+    <span class="tn-sep">·</span>
+    <a href="ed2-phase2.html">Phase 2 · Intel</a>
+    <span class="tn-sep">·</span>
+    <a href="ed2-phase2.html#timeline">Timeline</a>
+    <span class="tn-sep">·</span>
+    <a href="ed2-phase3.html">Phase 3 · Accounts</a>
+    <span class="tn-sep">·</span>
+    <a href="ed2-phase4.html">Phase 4 · Contacts</a>
+  </div>
+  <div class="tn-right">Dec 14, 2026 · Standalone account</div>
+</nav>
+
+<div class="wrap" id="top">
+
+  <header class="mast">
+    <div class="mh-eye">Edition 2 · Updates Edition 1 (Nov 23, 2026)</div>
+    <h1 class="mh-title">SS&amp;C Technologies Holdings, Inc.<span>NASDAQ: SSNC · Windsor, CT · Founded 1986</span></h1>
+    <div class="mh-sub">Coverage: Oct 22 (Q3 results) to Dec 14, 2026 · New since Edition 1: Nov 30 – Dec 15</div>
+    <div class="mh-sub" style="margin-top:6px">On this page: <a href="#summary">Summary</a> · <a href="#new">New since Nov 23</a> · <a href="#financials">Financials</a> · <a href="#capital">Capital &amp; stock</a> · <a href="#ai">AI strategy</a> · <a href="#ibm">IBM angles</a> · <a href="#reference">Reference</a></div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="kpi-n">$76.63</div><div class="kpi-l">Latest quote, Dec 11</div><div class="kpi-d">-14% vs Oct 22 close</div></div>
+      <div class="kpi"><div class="kpi-n">$1.2B</div><div class="kpi-l">Converts due 2031</div><div class="kpi-d">Was $1.05B in Ed. 1</div></div>
+      <div class="kpi"><div class="kpi-n">20+</div><div class="kpi-l">WorkHQ customers</div><div class="kpi-d">Announced Dec 10</div></div>
+      <div class="kpi"><div class="kpi-n">39.9%</div><div class="kpi-l">Q3 EBITDA margin</div><div class="kpi-d">Record $674.8M</div></div>
+    </div>
+  </header>
+
+  <!-- 1 SUMMARY -->
+  <section id="summary">
+    <div class="sec-hdr"><span class="sec-num">01</span><span class="sec-title">Summary</span><span class="sec-rule"></span></div>
+    <div class="card">
+      <ul class="b">
+        <li><b>Strong print, lasting weak reaction.</b> Q3 revenue, margin and EPS grew and guidance rose, but the stock fell 7.3% on Oct 23 and is about 14% below the pre-earnings close. Analyst targets still sit around $96–$102.</li>
+        <li><b>The refinancing closed larger than first reported.</b> $1.2B of converts plus $1.39B of new loans, earmarked to redeem the $2.0B 5.500% notes due 2027. I could not confirm the redemption itself.</li>
+        <li><b>WorkHQ now has a customer count.</b> 20+ organizations and FedRAMP Class D, announced Dec 10. Small against 23,000+ SS&amp;C clients, and no revenue impact is shown yet.</li>
+        <li><b>Growth is services, not licences.</b> Technology-enabled services grew 10.6% while licence revenue fell 6.7%. Intelligent Automation &amp; Analytics, which carries the AI story, shrank 4.5% organically.</li>
+        <li><b>Next catalyst is Q4 results,</b> estimated Feb 3 or 4, 2027 by third-party calendars. SS&amp;C has not confirmed a date.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2 NEW SINCE NOV 23 -->
+  <section id="new">
+    <div class="sec-hdr"><span class="sec-num">02</span><span class="sec-title">New since Nov 23</span><span class="sec-rule"></span></div>
+    <div class="card">
+      <div class="tl">
+        <div class="tl-i"><div class="tl-d">Nov 30</div><div class="tl-h">Toroa Fund (New Zealand) picks SS&amp;C GlobeOp <span class="tag t-pos">Win</span></div><div class="tl-t">Māori-focused private credit fund; one of SS&amp;C's first fund administration relationships with a New Zealand private markets fund.</div></div>
+        <div class="tl-i"><div class="tl-d">Dec 1</div><div class="tl-h">Bill Stone at UBS Global Technology and AI Conference <span class="tag t-neu">Investor event</span></div><div class="tl-t">Only the transcript header was retrievable, so I cannot say what was said. Read the full transcript before quoting.</div></div>
+        <div class="tl-i"><div class="tl-d">Dec 2</div><div class="tl-h">Thailand SEC licence for unit registry and transfer agency <span class="tag t-pos">Expansion</span></div><div class="tl-t">Covers Thai mutual funds (over 6 trillion baht in assets in 2025). SS&amp;C has been in Thailand 30+ years. No financial impact disclosed.</div></div>
+        <div class="tl-i"><div class="tl-d">Dec 8</div><div class="tl-h">Blue Prism named a Leader in QKS Group SPARK Matrix <span class="tag t-ibm">AI</span></div><div class="tl-t">Intelligent Process Orchestration, 2026. Via a market-data summary; I did not open the report.</div></div>
+        <div class="tl-i"><div class="tl-d">Dec 9</div><div class="tl-h">Black Diamond sponsored model program <span class="tag t-pos">Product</span></div><div class="tl-t">Models from ALPS Advisors, Fidelity, Franklin Templeton, Invesco, Vanguard and others. Fully invested accounts get outsourced trading and rebalancing at no cost.</div></div>
+        <div class="tl-i"><div class="tl-d">Dec 9</div><div class="tl-h">CEO Bill Stone exercises 300,000 options <span class="tag t-neu">Insider</span></div><div class="tl-t">Form 4: options at $29.25, vested in 2020. The summary I read shows an exercise, not a sale.</div></div>
+        <div class="tl-i"><div class="tl-d">Dec 10</div><div class="tl-h">WorkHQ: 20+ organizations, FedRAMP Class D <span class="tag t-ibm">AI</span></div><div class="tl-t">Detail in section 05.</div></div>
+        <div class="tl-i"><div class="tl-d">Dec 11</div><div class="tl-h">GlobeOp indices <span class="tag t-neu">Market data</span></div><div class="tl-t">November hedge fund performance +0.54%; December capital inflows +0.38%, the tenth positive month of 2026. Stone called 2026 "turbulent".</div></div>
+        <div class="tl-i"><div class="tl-d">Dec 15</div><div class="tl-h">$0.30 dividend payment <span class="tag t-neu">Upcoming</span></div><div class="tl-t">Declared Nov 18; ex-dividend Dec 1.</div></div>
+      </div>
+      <div class="lbl" style="margin:6px 0 8px">Updated from Edition 1</div>
+      <table>
+        <tr><th>Item</th><th>Edition 1 (Nov 23)</th><th>Edition 2 (Dec 14)</th></tr>
+        <tr><td><b>Convertible notes</b></td><td>$1.05B priced</td><td>$1.2B closed, including the $150M option</td></tr>
+        <tr><td><b>Term B-8</b></td><td>$500M launched</td><td>$750M borrowed, SOFR + 2.00%, due May 2031</td></tr>
+        <tr><td><b>Capped call</b></td><td>About $99M</td><td>$112.8M, cap $139.25, conversion price about $99.46</td></tr>
+        <tr><td><b>Internal AI scale</b></td><td>900+ workflows, 200 agents</td><td>1,100+ workflows, 200+ agents, 70 digital workers</td></tr>
+        <tr><td><b>WorkHQ launch</b></td><td>Apr 29, 2026</td><td>Blue Prism's blog says generally available since March, Apr 28 broadcast; treat late April as public launch</td></tr>
+        <tr><td><b>Marsh logo claim</b></td><td>Stated</td><td>Dropped; could not re-verify</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3 FINANCIALS -->
+  <section id="financials">
+    <div class="sec-hdr"><span class="sec-num">03</span><span class="sec-title">Financials (Q3 baseline, unchanged since Oct 22)</span><span class="sec-rule"></span></div>
+    <div class="grid2">
+      <div class="card">
+        <div class="lbl" style="margin-bottom:8px">Q3 2026 vs Q3 2025 (non-GAAP, $M)</div>
+        <table>
+          <tr><th>Metric</th><th class="n">Q3 2026</th><th class="n">Q3 2025</th><th class="n">Change</th></tr>
+          <tr><td>Adjusted revenue</td><td class="n">1,691.1</td><td class="n">1,569.0</td><td class="n up">+7.8%</td></tr>
+          <tr><td>Adjusted operating income</td><td class="n">657.6</td><td class="n">602.5</td><td class="n up">+9.1%</td></tr>
+          <tr><td>Adjusted EBITDA</td><td class="n">674.8</td><td class="n">619.0</td><td class="n up">+9.0%</td></tr>
+          <tr><td>Adjusted diluted EPS</td><td class="n">$1.78</td><td class="n">$1.55</td><td class="n up">+14.8%</td></tr>
+          <tr><td>Operating cash flow (9 mo.)</td><td class="n">1,216.3</td><td class="n">1,101.3</td><td class="n up">+10.4%</td></tr>
+        </table>
+        <p class="src" style="margin-top:10px">GAAP net income fell to $198.1M from $210.4M. Organic growth was 5.2%; acquisitions added $39.4M.</p>
+      </div>
+      <div class="card">
+        <div class="lbl" style="margin-bottom:8px">Adjusted revenue by quarter ($M)</div>
+        <div class="bars">
+          <div class="bar"><div class="bar-v">1,569</div><div class="bar-b" style="height:82%"></div></div>
+          <div class="bar"><div class="bar-v">1,655</div><div class="bar-b" style="height:87%"></div></div>
+          <div class="bar"><div class="bar-v">1,648</div><div class="bar-b" style="height:87%"></div></div>
+          <div class="bar"><div class="bar-v">1,697</div><div class="bar-b" style="height:90%"></div></div>
+          <div class="bar cur"><div class="bar-v">1,691</div><div class="bar-b" style="height:89%"></div></div>
+        </div>
+        <div class="bar-l"><div>Q3 25</div><div>Q4 25</div><div>Q1 26</div><div>Q2 26</div><div>Q3 26</div></div>
+        <div class="lbl" style="margin:14px 0 4px">Revenue type, Q3 2026</div>
+        <div class="mix"><div style="width:85.7%;background:var(--ibm-deep)">Tech-enabled services 85.7%</div><div style="width:14.3%;background:var(--ink-low)">Licence 14.3%</div></div>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:16px">
+      <div class="card">
+        <div class="lbl" style="margin-bottom:8px">Guidance raised Oct 22 (the bar for February)</div>
+        <table>
+          <tr><th>Period</th><th>Item</th><th class="n">Range</th></tr>
+          <tr><td>FY 2026</td><td>Revenue</td><td class="n">$6.736B – $6.776B</td></tr>
+          <tr><td>FY 2026</td><td>Adj. diluted EPS</td><td class="n">$7.11 – $7.17</td></tr>
+          <tr><td>Q4 2026</td><td>Adj. diluted EPS</td><td class="n">$1.88 – $1.94</td></tr>
+          <tr><td>Q4 2026</td><td>Organic growth</td><td class="n">~4% midpoint</td></tr>
+        </table>
+        <p class="src" style="margin-top:10px">Guidance predates the refinancing, so any change in interest cost or share count is not reflected.</p>
+      </div>
+      <div class="card">
+        <div class="lbl" style="margin-bottom:8px">Why the stock fell</div>
+        <ul class="b">
+          <li><b>Q4 organic slows to ~4%.</b> Management blames timing and a tough comparison, not demand.</li>
+          <li><b>WIT growth slowed</b> from nearly 10%, after a very large renewal lifted the prior quarter.</li>
+          <li><b>Financing in focus:</b> $2B due in 2027 and about $107M of quarterly net interest expense.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="lbl" style="margin-bottom:8px">Segments, with December signals</div>
+      <table>
+        <tr><th>Segment</th><th class="n">Mix</th><th>Q3 read and December signal</th><th>Signal</th></tr>
+        <tr><td><b>GlobeOp</b></td><td class="n">28%</td><td>Main organic driver. Toroa mandate; tenth month of hedge fund inflows.</td><td><span class="tag t-pos">Strong</span></td></tr>
+        <tr><td><b>GIDS</b></td><td class="n">26%</td><td>Main organic driver. Thailand licence for unit registry and transfer agency.</td><td><span class="tag t-pos">Strong</span></td></tr>
+        <tr><td><b>WIT</b> (Advent, Eze, Black Diamond)</td><td class="n">24%</td><td>Growth normalising; CEO says demand is high. Black Diamond sponsored program.</td><td><span class="tag t-neu">Normalising</span></td></tr>
+        <tr><td><b>Intralinks</b></td><td class="n">9%</td><td>No growth figure retrieved.</td><td><span class="tag t-neu">Not retrieved</span></td></tr>
+        <tr><td><b>Intelligent Automation &amp; Analytics</b> (Blue Prism)</td><td class="n">9%</td><td><b class="dn">Organic -4.5%.</b> 20+ WorkHQ customers announced, but no revenue impact shown.</td><td><span class="tag t-neg">Declining</span></td></tr>
+        <tr><td><b>Health</b></td><td class="n">4%</td><td>No Q3 figure retrieved.</td><td><span class="tag t-neu">Not retrieved</span></td></tr>
+      </table>
+      <p class="src" style="margin-top:10px">Mix is read from the Q3 slide pie, which did not extract cleanly; only the 9% for IA&amp;A is confirmed by a second source. Mapping December items to segments is my inference. Verify against the slides before quoting.</p>
+    </div>
+  </section>
+
+  <!-- 4 CAPITAL & STOCK -->
+  <section id="capital">
+    <div class="sec-hdr"><span class="sec-num">04</span><span class="sec-title">Capital and stock</span><span class="sec-rule"></span></div>
+    <div class="grid2">
+      <div class="card">
+        <div class="lbl" style="margin-bottom:8px">Refinancing, final terms (8-K filed Nov 9)</div>
+        <table>
+          <tr><th>Instrument</th><th class="n">Amount</th><th>Terms</th></tr>
+          <tr><td><b>Convertible notes</b></td><td class="n">$1.2B</td><td>2.75%, due 2031; conversion price about $99.46</td></tr>
+          <tr><td><b>Capped calls</b></td><td class="n">$112.8M</td><td>Cap $139.25</td></tr>
+          <tr><td><b>Term A-9</b></td><td class="n">$240M</td><td>Incremental, effective Nov 6</td></tr>
+          <tr><td><b>Term B-8</b></td><td class="n">$750M</td><td>SOFR + 2.00%, due May 9, 2031</td></tr>
+          <tr><td><b>Revolver upsize</b></td><td class="n">$400M</td><td>Extended to Nov 2031</td></tr>
+          <tr><td><b>Buyback</b></td><td class="n">~$100M</td><td>About 1.3M shares at $79.57</td></tr>
+        </table>
+        <div class="note" style="margin-top:12px"><div class="lbl">Not confirmed</div>That the $2.0B 5.500% notes due Sep 30, 2027 have been redeemed. The 8-K says proceeds "will fund" it. Terms come from third-party filing summaries (The Filing Fool, TradingView, Terrain Labs), not the exhibits.</div>
+      </div>
+      <div class="card">
+        <div class="lbl" style="margin-bottom:8px">SSNC closing prices</div>
+        <table>
+          <tr><th>Date</th><th class="n">Close</th><th>Context</th></tr>
+          <tr><td>Oct 22</td><td class="n">$89.54</td><td>Q3 results day</td></tr>
+          <tr><td>Nov 4</td><td class="n">$79.57</td><td>Convertible reference price</td></tr>
+          <tr><td>Dec 2</td><td class="n">$77.13</td><td></td></tr>
+          <tr><td>Dec 10</td><td class="n">$76.75</td><td>52-week low $61.40</td></tr>
+          <tr><td>Dec 11</td><td class="n">$76.63</td><td>Latest quote found, not a confirmed close</td></tr>
+        </table>
+        <ul class="b" style="margin-top:10px">
+          <li><b>Targets vary by source:</b> $96.57 (MarketBeat), $98.56 (24/7 Wall St), $101.93 (ChartMill). Different analyst sets, so do not quote one as "the" consensus.</li>
+          <li><b>Ratings:</b> mostly Buy. Needham $105 and DA Davidson $104 after Q3.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid3" style="margin-top:16px">
+      <div class="card"><div class="lbl">Returned in Q3</div><div class="kpi-n" style="margin-top:6px">$225.3M</div><p class="src" style="margin-top:6px">$154.8M buybacks plus $70.5M dividends. Management says buying stock yields about 10% versus 6.5–7% after-tax for paying down debt.</p></div>
+      <div class="card"><div class="lbl">Net leverage at Q3</div><div class="kpi-n" style="margin-top:6px">2.63x</div><p class="src" style="margin-top:6px">After $130M of debt paydown. Q4 leverage not yet reported.</p></div>
+      <div class="card"><div class="lbl">M&amp;A posture</div><div class="kpi-n" style="margin-top:6px">Open</div><p class="src" style="margin-top:6px">Stone would consider a large deal but says "we don't dabble". No new deal announced through Dec 14.</p></div>
+    </div>
+  </section>
+
+  <!-- 5 AI -->
+  <section id="ai">
+    <div class="sec-hdr"><span class="sec-num">05</span><span class="sec-title">AI and automation strategy</span><span class="sec-rule"></span></div>
+    <div class="grid2">
+      <div class="card">
+        <div class="lbl" style="margin-bottom:8px">WorkHQ, Dec 10 announcement</div>
+        <ul class="b">
+          <li><b>20+ organizations</b> across North America, Latin America, EMEA and Asia-Pacific. Named in aggregate only.</li>
+          <li><b>Early use cases:</b> client onboarding and post-trade operations; patient access in healthcare.</li>
+          <li><b>FedRAMP Class D</b> for WorkHQ and AI Gateway, which opens U.S. federal agencies.</li>
+          <li><b>Platforms:</b> WorkHQ orchestrates agents, digital workers and APIs; AI Gateway is the governance layer.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="lbl" style="margin-bottom:8px">"Customer Zero" proof points</div>
+        <ul class="b">
+          <li><b>1,100+ agentic workflows</b> run by 200+ AI agents and 70 digital workers internally (900+ on the Q3 call).</li>
+          <li><b>Stance on AI disruption:</b> Stone calls AI-native start-up competition "a lot of noise", citing regulatory complexity and scale.</li>
+        </ul>
+        <div class="quote">"Every leader we speak to asks three questions about AI: can I trust it, can I control it and can I show a return on it?"<cite>Rob Stone, SVP and GM, Intelligent Automation and Analytics, Dec 10 release</cite></div>
+      </div>
+    </div>
+    <div class="note" style="margin-top:16px"><div class="lbl">Risk still open from the Q3 call</div>Analysts asked whether customers will use AI productivity to push back on pricing. The Intelligent Automation segment shrank 4.5% organically while the product transitions. Twenty customers is a start, but nothing shows revenue impact; Q4 results are the first test.</div>
+  </section>
+
+  <!-- 6 IBM -->
+  <section id="ibm">
+    <div class="sec-hdr"><span class="sec-num">06</span><span class="sec-title">Where IBM could fit (hypotheses)</span><span class="sec-rule"></span></div>
+    <div class="note" style="margin-bottom:14px"><div class="lbl">Read this first</div>I found no public evidence of an existing IBM-SS&amp;C relationship or of which IBM products SS&amp;C runs. Everything below is a hypothesis to validate in discovery, not to quote as fact.</div>
+    <div class="grid2">
+      <div class="angle"><div class="lbl">1 · AI governance and orchestration</div><p>WorkHQ and AI Gateway compete with watsonx Orchestrate and watsonx.governance for the same regulated buyers. SS&amp;C could also be a buyer for its own 1,100+ internal workflows.</p></div>
+      <div class="angle"><div class="lbl">2 · Run-the-business infrastructure</div><p>Large mandates and new regional footprints (Toroa, Thailand) mean new environments. Probe hybrid hosting, resilience and observability (Instana, Concert, Turbonomic) and any Power or Z footprint from acquired businesses.</p></div>
+      <div class="angle"><div class="lbl">3 · Data lineage and quality</div><p>Fund administration, regulatory reporting and AI agents depend on trusted data, and Calastone adds a data estate to integrate. Candidate fit: Manta and Knowledge Catalog for audit trails behind agentic workflows.</p></div>
+      <div class="angle"><div class="lbl">4 · Integration and margin protection</div><p>With a larger deal under consideration and margins near 40%, integration speed and IT automation are likely priorities. Frame IBM Automation as margin-protecting.</p></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="lbl" style="margin-bottom:6px">Suggested openers (draft, not tested)</div>
+      <ul class="b">
+        <li><b>Agentic AI:</b> "You told the market 20+ organizations picked WorkHQ and that you run 1,100+ agentic workflows internally. How do you evidence governance of those agents to an auditor?"</li>
+        <li><b>Capital markets:</b> "You guided Q4 organic to about 4%. When growth depends on landing $25M+ mandates, how do you shorten onboarding of a new client's data and workflows?"</li>
+        <li><b>Expansion:</b> "Thailand and New Zealand are new regulated footprints. How are you standing up infrastructure and data controls region by region?"</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7 REFERENCE -->
+  <section id="reference">
+    <div class="sec-hdr"><span class="sec-num">07</span><span class="sec-title">Reference and open items</span><span class="sec-rule"></span></div>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="lbl" style="margin-bottom:8px">Dates to watch</div>
+        <ul class="b">
+          <li><b>Dec 15:</b> $0.30 dividend payment.</li>
+          <li><b>Q4 close:</b> any redemption notice or 8-K for the 5.500% notes.</li>
+          <li><b>Jan 14, 2027:</b> next GlobeOp indices.</li>
+          <li><b>Early Feb 2027:</b> Q4 results (Feb 3 or 4, third-party estimates).</li>
+          <li><b>Sep 30, 2027:</b> original maturity of the 5.500% notes.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="lbl" style="margin-bottom:8px">Not yet covered</div>
+        <ul class="b">
+          <li>Leadership beyond Bill Stone, Rahul Kanwar, Brian Schell and Rob Stone; no Sales Navigator pull yet.</li>
+          <li>Named WorkHQ customers and segment growth for GlobeOp, GIDS, Intralinks and Health.</li>
+          <li>IBM install base, CRM status and competitor comparison.</li>
+          <li>Primary-source check of the 8-K exhibits and the Q3 call transcript.</li>
+          <li>Stone's Dec 1 UBS remarks and the Dec 14 close.</li>
+        </ul>
+      </div>
+    </div>
+
+    <details>
+      <summary>Oct 13 – Nov 20 timeline (from Edition 1)</summary>
+      <div class="tl">
+        <div class="tl-i"><div class="tl-d">Oct 13</div><div class="tl-h">Thornburg selects SS&amp;C for its ETF share class structure <span class="tag t-pos">Win</span></div><div class="tl-t">Announced the same day as the October GlobeOp indices.</div></div>
+        <div class="tl-i"><div class="tl-d">Oct 14</div><div class="tl-h">SS&amp;C AI survey: governance and ROI are the scaling gap <span class="tag t-ibm">AI</span></div><div class="tl-t">148 leaders surveyed at SS&amp;C Deliver. Only 43% say AI governance is applied consistently across the business; two-thirds name AI governance and legacy-system integration as top priorities for the next three years, and more than half say workflow orchestration is critical. 48% expect AI agents in more than a quarter of operational workflows within three years (18% expect more than half).</div></div>
+        <div class="tl-i"><div class="tl-d">Oct 15</div><div class="tl-h">Intralinks report on PE due diligence <span class="tag t-neu">Thought leadership</span></div><div class="tl-t">"As Execution Costs Rise, Faster, Better Due Diligence Is Key to PE Deals."</div></div>
+        <div class="tl-i"><div class="tl-d">Oct 22</div><div class="tl-h">Q3 2026 results and raised guidance <span class="tag t-pos">Results</span></div><div class="tl-t">Record EBITDA, $225.3M returned to shareholders ($154.8M buybacks for 1.9M shares plus $70.5M dividends), $130M of debt repaid.</div></div>
+        <div class="tl-i"><div class="tl-d">Oct 27</div><div class="tl-h">Capital Group expands SS&amp;C relationship <span class="tag t-pos">Win</span></div><div class="tl-t">SS&amp;C Blue Sky Administration will support Capital Group's regulatory compliance and distribution activities across the U.S. Capital Group is the fifth major asset manager to choose SS&amp;C for Blue Sky services in 2026, and has used SS&amp;C for transfer agency and fund servicing for over 40 years.</div></div>
+        <div class="tl-i"><div class="tl-d">Nov 2</div><div class="tl-h">Term-loan and revolver upsizes <span class="tag t-warn">Financing</span></div><div class="tl-t">$240.0M incremental Term A-9, $400.0M revolving credit upsize, and launch of $500.0M incremental Term B-8 (later borrowed at $750M). Proceeds, with new long-term debt, to refinance the $2.0B 5.500% Senior Notes due Sep 30, 2027.</div></div>
+        <div class="tl-i"><div class="tl-d">Nov 4–6</div><div class="tl-h">2.75% convertible senior notes due 2031 <span class="tag t-warn">Financing</span></div><div class="tl-t">Priced Nov 5 at $1.05B, closed Nov 6 at $1.2B including the option. About $100M funded a concurrent repurchase of roughly 1.3M shares at $79.57 (the Nov 4 close).</div></div>
+        <div class="tl-i"><div class="tl-d">Nov 5</div><div class="tl-h">SS&amp;C Intralinks LP survey <span class="tag t-neu">Thought leadership</span></div><div class="tl-t">"LPs Expect Private Markets Managers to Level Up in 2027." Conducted with Reuters Insights; 400 professionals including 370 LPs and allocators.</div></div>
+        <div class="tl-i"><div class="tl-d">Nov 12</div><div class="tl-h">GlobeOp indices <span class="tag t-neu">Market data</span></div><div class="tl-t">Hedge Fund Performance Index for October: -2.18%. Capital Movement Index: +0.52%. Stone said inflows continued their positive 2026 trend.</div></div>
+        <div class="tl-i"><div class="tl-d">Nov 18</div><div class="tl-h">Dividend declared and Middle Office Service of the Year <span class="tag t-pos">Award</span></div><div class="tl-t">$0.30 per share common stock dividend. Same day, US Private Equity Wire Awards 2026 named SS&amp;C Middle Office Service of the Year (from SS&amp;C's own social post).</div></div>
+        <div class="tl-i"><div class="tl-d">Nov 20</div><div class="tl-h">GlobeOp Forward Redemption Indicator <span class="tag t-neu">Market data</span></div><div class="tl-t">November notifications: 2.31%.</div></div>
+      </div>
+    </details>
+
+    <details>
+      <summary>Portfolio snapshot from ssctech.com</summary>
+      <div class="card">
+      <div class="grid2">
+        <div>
+          <div class="lbl">Industries served</div>
+          <div class="chips"><span class="chip">Asset Management</span><span class="chip">Banking</span><span class="chip">Health</span><span class="chip">Hedge Funds</span><span class="chip">Insurance</span><span class="chip">Private Markets</span><span class="chip">Retirement</span><span class="chip">Wealth Management</span></div>
+          <div class="lbl" style="margin-top:16px">Featured: automation and AI</div>
+          <div class="chips"><span class="chip">WorkHQ</span><span class="chip">AI Gateway</span><span class="chip">Enterprise Digital Workers</span><span class="chip">Agentic Automation</span><span class="chip">Chorus BPM</span><span class="chip">Process Intelligence</span></div>
+        </div>
+        <div>
+          <div class="lbl">Featured: deals and private markets</div>
+          <div class="chips"><span class="chip">DealCentre AI</span><span class="chip">Deal Services</span><span class="chip">FundCentre</span><span class="chip">VDRPro</span></div>
+          <div class="lbl" style="margin-top:16px">Featured: health</div>
+          <div class="chips"><span class="chip">DomaniRx</span><span class="chip">Johns Hopkins ACG System</span><span class="chip">Utilization Management</span><span class="chip">CareAnalyzer HEDIS</span></div>
+          <div class="lbl" style="margin-top:16px">Family of brands</div>
+          <div class="chips"><span class="chip">GlobeOp</span><span class="chip">GIDS</span><span class="chip">Advent</span><span class="chip">Black Diamond</span><span class="chip">Intralinks</span><span class="chip">Health</span><span class="chip">Blue Prism</span></div>
+        </div>
+      </div>
+      <p class="src" style="margin-top:14px">The homepage also leads with an IT operations spotlight ("Streamline Your IT Operations": vendor-negotiated discounts, infrastructure tailored to security needs, and IT consulting), so SS&amp;C sells managed IT infrastructure to clients as well as consuming it. Homepage content is as read for Edition 1 on Nov 23; I did not re-read it for this edition. Black Diamond is added from the Dec 9 release.</p>
+      </div>
+    </details>
+
+    <details id="sources">
+      <summary>Sources</summary>
+      <div class="card">
+      <div class="lbl" style="margin-bottom:6px">New in Edition 2</div>
+      <ul class="b src">
+        <li><a href="https://investor.ssctech.com/news-events/news-releases">SS&amp;C Investor Relations news releases</a> (release list through Dec 11, 2026)</li>
+        <li><a href="https://www.nasdaq.com/press-release/ssc-globeop-hedge-fund-performance-index-and-capital-movement-index-2026-12-11">GlobeOp indices, Dec 11 (Nasdaq)</a> · <a href="https://www.opalesque.com/717477/Hedge_funds_gain_in_November_as_inflows747.html">Opalesque summary</a></li>
+        <li><a href="https://markets.financialcontent.com/wedbush/article/bizwire-2026-12-10-ss-and-c-workhq-gains-momentum-as-regulated-enterprises-advance-toward-agentic-ai">WorkHQ release, Dec 10</a> · <a href="https://www.marketscreener.com/news/ss-c-technologies-holdings-inc-announces-more-than-20-organizations-select-ss-c-workhq-to-support-ce7850d8d880f727">MarketScreener</a> · <a href="https://wisevoter.com/world/2026/12/12/ssc-workhq-selected-by-20-organizations">Wisevoter (Rob Stone quote)</a> · <a href="https://www.blueprism.com/resources/blog/introducing-workhq-automation-coordination">Blue Prism WorkHQ blog (availability dates)</a></li>
+        <li><a href="https://www.stocktitan.net/news/SSNC/ss-c-black-diamond-expands-model-marketplace-with-asset-manager-gtka4rbomb1u.html">Black Diamond sponsored program (StockTitan)</a> · <a href="https://www.wealthmanagement.com/financial-technology/taxstatus-integrates-with-fmg-suite-via-fmg-connect">WealthStack roundup</a></li>
+        <li><a href="http://www.afp.com/en/infos/ssc-expands-unit-registry-and-transfer-agency-business-thailand">Thailand licence (AFP)</a> · <a href="https://newsfilter.io/articles/ss-and-c-expands-unit-registry-and-transfer-agency-business-in-thailand-80dfae063196538687f888aebdf18c5d">Newsfilter</a></li>
+        <li><a href="https://finance.yahoo.com/small-business/articles/zealand-toroa-fund-chooses-ss-220000489.html">Toroa Fund release, Nov 30 (Yahoo Finance)</a></li>
+        <li><a href="https://www.thefilingfool.com/filing/0001193125-26-452749">8-K summary, Nov 9 (The Filing Fool)</a> · <a href="https://www.tradingview.com/news/tradingview:583ed8c8bc5e5:0-ss-c-completes-1-2-billion-convertible-notes-offering-and-adds-1-39-billion-in-loans">TradingView</a> · <a href="https://terrainlabs.ai/s/ssnc-ss-c-technologies-new-debt-f4tm">Terrain Labs amendment analysis</a></li>
+        <li><a href="https://www.stocktitan.net/sec-filings/SSNC/form-4-ss-c-technologies-holdings-inc-insider-trading-activity-11aea959c0a2.html">Stone Form 4 summary (StockTitan)</a></li>
+        <li><a href="https://www.marketwatch.com/investing/stock/ssnc">MarketWatch SSNC quote</a> · <a href="https://www.chartmill.com/stock/quote/SSNC/profile">ChartMill profile (Feb 3 earnings estimate)</a> · <a href="https://www.gurufocus.com/news/9237085/ssc-technologies-holdings-inc-ubs-global-technology-and-ai-conference-transcript">UBS conference transcript header (Dec 1)</a></li>
+        <li><a href="https://stockinvest.us/stock/SSNC">StockInvest price and calendar</a> · <a href="https://stocktitan.net/overview/SSNC">StockTitan overview</a> · <a href="https://247wallst.com/companies/ssnc/price-prediction">24/7 Wall St</a> · <a href="https://www.chartmill.com/stock/quote/SSNC/analyst-ratings">ChartMill</a> · <a href="https://www.marketbeat.com/instant-alerts/consensus-ssc-technologies-holdings-inc-nasdaq-ssnc-stock-has-average-target-price-of-9657-2026-11-22">MarketBeat</a></li>
+      </ul>
+      <div class="lbl" style="margin:14px 0 6px">Carried from Edition 1 (Q3 baseline and October–November timeline)</div>
+      <ul class="b src">
+        <li><a href="https://investor.ssctech.com/news-releases/news-release-details/ssc-technologies-releases-q3-2026-financial-results">Q3 2026 earnings release</a> · <a href="https://investor.ssctech.com/news-releases/news-release-details/enterprises-implement-ai-gain-productivity-governance-and">AI survey (Oct 14)</a> · <a href="https://investor.ssctech.com/news-releases/news-release-details/lps-expect-private-markets-managers-level-2027-ssc-intralinks">Intralinks LP survey (Nov 5)</a></li>
+        <li><a href="https://www.ssctech.com/">ssctech.com</a> homepage (products, industries, featured platforms)</li>
+        <li><a href="https://investor.ssctech.com/financial-information/quarterly-results">SS&amp;C Investor Relations, Quarterly Results</a> (Q3 2026 release, slides and Form 10-Q index)</li>
+        <li><a href="https://investor.ssctech.com/static-files/ee88f86a-6498-4354-88da-7811726d78e8">Q3 2026 earnings slides</a> (financial highlights table, capital allocation, mix chart)</li>
+        <li><a href="https://investor.ssctech.com/static-files/5d7670fe-d84a-4d22-a6d7-627c5cb3a725">Form 10-Q filed Nov 9, 2026</a> (revenue split, GAAP net income, acquisitions contribution)</li>
+        <li><a href="https://www.marketbeat.com/instant-alerts/transcript-ssc-technologies-q3-earnings-call-highlights-2026-10-22">MarketBeat Q3 call highlights</a> (guidance ranges, Customer Zero counts, IA&amp;A decline)</li>
+        <li><a href="https://finance.yahoo.com/markets/stocks/articles/ss-c-technologies-holdings-inc-030238243.html">Yahoo Finance call highlights</a> and <a href="https://ng.investing.com/news/stock-market-news/ssc-q3-2026-slides-record-ebitda-shares-fall-on-q4-outlook-93CH-2752914">Investing.com slide summary</a> (stock reaction, analyst Q&amp;A)</li>
+        <li><a href="https://investor.ssctech.com/news-releases/news-release-details/ssc-further-expands-relationship-capital-group">Capital Group release (Oct 27)</a> · <a href="https://investor.ssctech.com/news-releases/news-release-details/ssc-announces-allocation-2400-million-incremental-term-9-loans">Term loan release (Nov 2)</a> · <a href="https://investor.ssctech.com/news-releases/news-release-details/ssc-announces-pricing-upsized-offering-105-billion-275">Convertible pricing (Nov 5)</a> · <a href="https://investor.ssctech.com/news-releases/news-release-details/ssc-globeop-hedge-fund-performance-index-and-capital-movement-56">GlobeOp indices (Nov 12)</a> · <a href="https://investor.ssctech.com/news-releases/news-release-details/ssc-globeop-forward-redemption-indicator-54">Forward Redemption (Nov 20)</a></li>
+        <li><a href="https://www.stocktitan.net/news/SSNC/ss-c-unveils-work-hq-to-power-enterprise-agentic-k482kmho5s1h.html">WorkHQ launch coverage (StockTitan)</a> · <a href="https://www.quantisnow.com/insight/ssc-technologies-holdings-inc-filed-sec-form-8-k-entry-into-6780548">8-K and price reaction table (Quantisnow)</a> · <a href="https://www.instagram.com/p/Df5SYQRl9Ld">SS&amp;C Instagram, Nov 18 award post</a></li>
+      </ul>
+      <p class="src" style="margin-top:10px">Compiled Dec 14, 2026 (Edition 1 compiled Nov 23, 2026). Figures marked non-GAAP are as presented by SS&amp;C. Financing details and market data in the new sections come largely from third-party summaries of SEC filings and quote sites, and third-party call summaries are AI-generated and may contain errors, so confirm key figures and quotes against the primary documents before external use. Stock figures are delayed closes or quotes from the dates shown.</p>
+      </div>
+    </details>
+  </section>
+
+</div>
+
+<div class="footer">IBM · SS&amp;C Technologies standalone account newsletter · Edition 2 · Dec 14, 2026 · Made with IBM Bob</div>
+</body>
+</html>

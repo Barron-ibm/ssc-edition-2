@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SS&amp;C Account Newsletter — My Accounts · Phase 3 · Dec 14, 2026 · Edition 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f0f2f5; --card:#ffffff; --surface:#f4f6f9; --border:#dde1e9;
+  --text:#161616; --muted:#525252; --accent:#0f62fe; --accent-dk:#0043ce;
+  --navy:#0f1c3a; --green:#006e2e;
+  --saas:#00A86B; --saas-dim:rgba(0,168,107,.10); --saas-line:rgba(0,168,107,.35);
+  --trans:#8B5CF6; --trans-dim:rgba(139,92,246,.10); --trans-line:rgba(139,92,246,.35);
+  --ibm:#0f62fe; --ibm-line:rgba(15,98,254,.35);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'IBM Plex Sans',-apple-system,sans-serif;font-size:14px;line-height:1.6;background:var(--bg);color:var(--text);}
+a{text-decoration:none;}
+
+/* TOPBAR */
+.se-topbar{background:#1a1a1a;border-bottom:3px solid var(--accent);padding:0 24px;height:46px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;}
+.se-topbar-left{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.se-topbar-ibm{font-size:18px;font-weight:900;color:#fff;letter-spacing:-0.5px;}
+.se-topbar-div{width:1px;height:16px;background:#3a3a3a;}
+.se-topbar-title{font-size:12px;font-weight:600;color:#a8c8ff;}
+.se-topbar-badge{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;background:var(--accent);color:#fff;padding:2px 9px;border-radius:20px;}
+.se-topbar-mid{display:flex;align-items:center;gap:2px;flex:1;justify-content:center;}
+.se-topbar-mid a{font-size:11px;font-weight:600;color:rgba(255,255,255,0.5);padding:5px 10px;border-radius:3px;border-bottom:2px solid transparent;}
+.se-topbar-mid a:hover{color:#fff;background:rgba(255,255,255,0.07);}
+.se-topbar-mid a.active{color:#fff;border-bottom-color:var(--accent);}
+.se-topbar-mid a.back{color:#a8c8ff;font-size:10.5px;}
+.se-topbar-mid .div{color:#3a3a3a;padding:0 4px;font-size:11px;}
+.se-topbar-right{font-size:10px;color:#5a5a5a;flex-shrink:0;}
+
+/* MOCK BANNER */
+.mock-banner{background:#0a1628;border-bottom:2px solid var(--accent);padding:7px 24px;display:flex;align-items:center;gap:10px;}
+.mock-banner-lbl{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#a8c8ff;background:var(--accent);padding:3px 9px;border-radius:2px;}
+.mock-banner-txt{font-size:11px;color:#4a6a9a;}
+
+/* SHELL */
+.p3-shell{display:grid;grid-template-columns:300px 1fr;height:calc(100vh - 85px);overflow:hidden;}
+
+/* RAIL */
+.rail{background:var(--navy);overflow-y:auto;display:flex;flex-direction:column;border-right:1px solid rgba(255,255,255,0.08);}
+.rail-hdr{padding:12px 16px 10px;border-bottom:1px solid rgba(255,255,255,0.08);position:sticky;top:0;background:var(--navy);z-index:10;}
+.rail-title{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#4a6080;margin-bottom:8px;}
+.filter-zone-lbl{font-family:'IBM Plex Mono',monospace;font-size:7.5px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#2d4a6a;margin-bottom:5px;}
+.filter-zone-sep{height:1px;background:rgba(255,255,255,0.06);margin:8px 0;}
+.filter-row{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:5px;}
+.fp{font-family:'IBM Plex Mono',monospace;font-size:8.5px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;padding:4px 10px;border-radius:20px;cursor:pointer;border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.5);background:transparent;transition:all .12s;}
+.fp:hover{border-color:rgba(255,255,255,0.35);color:rgba(255,255,255,0.85);}
+.fp.on{background:var(--accent);border-color:var(--accent);color:#fff;}
+.fp.dai{border-color:rgba(168,200,255,.25);color:#a8c8ff;}
+.fp.dai.on{background:#001d6c;border-color:#a8c8ff;}
+.fp.auto{border-color:rgba(212,187,255,.25);color:#d4bbff;}
+.fp.auto.on{background:#1c0f30;border-color:#d4bbff;}
+.fp.stor{border-color:rgba(111,220,140,.25);color:#6fdc8c;}
+.fp.stor.on{background:#061a0e;border-color:#6fdc8c;}
+.fp.pc{border-color:rgba(212,160,23,.25);color:#d4a017;}
+.fp.pc.on{background:#1c1500;border-color:#d4a017;}
+
+/* CLUSTER */
+.cluster{margin-top:2px;}
+.cluster-hdr{padding:9px 16px 5px;display:flex;justify-content:space-between;align-items:center;}
+.cluster-lbl{font-family:'IBM Plex Mono',monospace;font-size:8px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#2d4a6a;}
+.cluster-ct{font-family:'IBM Plex Mono',monospace;font-size:8px;color:#2d4a6a;}
+.rail-body{flex:1;padding-bottom:16px;}
+
+/* RAIL ACCOUNT CARD */
+.ra{padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.04);cursor:pointer;transition:background .12s;border-left:3px solid transparent;}
+.ra:hover{background:rgba(255,255,255,0.04);}
+.ra.on{background:rgba(15,98,254,0.15);border-left-color:var(--accent);}
+.ra.on .ra-name{color:#fff;}
+.ra-top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;margin-bottom:3px;}
+.ra-name{font-size:11.5px;font-weight:700;color:#c8d8ea;line-height:1.2;}
+.ra-urg{font-family:'IBM Plex Mono',monospace;font-size:7.5px;font-weight:800;letter-spacing:0.5px;text-transform:uppercase;padding:2px 6px;border-radius:2px;white-space:nowrap;flex-shrink:0;}
+.u-strike{background:#7f1d1d;color:#fca5a5;}
+.u-engage{background:#431407;color:#fdba74;}
+.u-standby{background:#0c1a2e;color:#93c5fd;}
+.ra-hook{font-size:10px;color:#4a6a8a;line-height:1.4;font-style:italic;margin-bottom:4px;}
+.ra-brands{display:flex;gap:3px;flex-wrap:wrap;}
+.rb{font-family:'IBM Plex Mono',monospace;font-size:7px;font-weight:700;letter-spacing:0.3px;text-transform:uppercase;padding:2px 6px;border-radius:2px;}
+.rb-dai{background:#001d6c;color:#a8c8ff;}
+.rb-auto{background:#1c0f30;color:#d4bbff;}
+.rb-stor{background:#061a0e;color:#6fdc8c;}
+.rb-pc{background:#1c1500;color:#d4a017;}
+
+/* DETAIL */
+.detail{background:var(--bg);overflow-y:auto;}
+.detail-empty{display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);font-size:13px;font-style:italic;}
+
+/* ACCOUNT HEADER */
+.acct-hdr{background:var(--card);border-bottom:3px solid var(--accent);padding:20px 28px;}
+.acct-hdr-top{display:flex;align-items:flex-start;gap:16px;margin-bottom:10px;}
+.acct-logo-cell{flex-shrink:0;width:100px;height:60px;display:flex;align-items:center;justify-content:center;background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:6px 10px;overflow:hidden;}
+.acct-logo-cell img{max-width:88px;max-height:48px;object-fit:contain;mix-blend-mode:multiply;}
+.acct-title{flex:1;}
+.acct-eyebrow{font-family:'IBM Plex Mono',monospace;font-size:8.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#6b8cb8;margin-bottom:3px;}
+.acct-name{font-size:22px;font-weight:900;color:var(--navy);line-height:1.1;letter-spacing:-0.3px;}
+.acct-meta{font-size:12px;color:var(--muted);margin-top:2px;}
+.acct-hdr-bottom{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+.acct-urg{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:4px 12px;border-radius:3px;}
+.acct-badge{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;padding:3px 9px;border-radius:3px;}
+.acct-thesis{font-size:12.5px;color:var(--muted);line-height:1.7;padding-top:12px;border-top:1px solid var(--border);}
+.acct-thesis strong{color:var(--text);font-weight:600;}
+.acct-thesis .thesis-angle{display:block;margin-top:8px;font-size:11.5px;color:#1e3a6a;background:#edf3ff;border-left:3px solid var(--accent);padding:7px 10px;border-radius:2px;line-height:1.6;font-style:normal;}
+.acct-vitals{display:flex;gap:0;margin-top:12px;border:1px solid var(--border);border-radius:4px;overflow:hidden;}
+.vital{flex:1;padding:8px 12px;border-right:1px solid var(--border);background:var(--surface);}
+.vital:last-child{border-right:none;}
+.vital-lbl{font-family:'IBM Plex Mono',monospace;font-size:7.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:2px;}
+.vital-val{font-size:12px;font-weight:700;color:var(--text);line-height:1.3;}
+.vital-sub{font-size:10px;color:var(--muted);margin-top:1px;}
+
+/* SECTION HEADER */
+.detail-body{padding:0 28px 36px;}
+.sec{margin:22px 0 10px;display:flex;align-items:center;gap:10px;}
+.sec-lbl{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
+.sec-line{flex:1;height:1px;background:var(--border);}
+
+/* SAAS & TRANSACTION SALES SECTION */
+.saas-tx-block{background:var(--card);border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-bottom:4px;}
+.saas-tx-hdr{background:#0a1628;padding:10px 16px;font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#a8c8ff;border-bottom:1px solid rgba(255,255,255,0.08);}
+.saas-tx-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;}
+.saas-tx-cell{padding:14px 16px;border-right:1px solid var(--border);}
+.saas-tx-cell:last-child{border-right:none;}
+.stc-type{font-family:'IBM Plex Mono',monospace;font-size:8px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;}
+.stc-type.saas{color:var(--saas);}
+.stc-type.trans{color:var(--trans);}
+.stc-type.motion{color:var(--ibm);}
+.stc-bar{height:3px;border-radius:2px;margin-bottom:10px;}
+.stc-bar.saas{background:var(--saas);}
+.stc-bar.trans{background:var(--trans);}
+.stc-bar.motion{background:var(--ibm);}
+.stc-brand{font-family:'IBM Plex Mono',monospace;font-size:7.5px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;padding:2px 8px;border-radius:20px;display:inline-block;margin-bottom:8px;}
+.stc-brand.saas{background:var(--saas);color:#000;}
+.stc-brand.trans{background:var(--trans);color:#fff;}
+.stc-brand.motion{background:var(--ibm);color:#fff;}
+.stc-txt{font-size:11px;color:var(--muted);line-height:1.55;}
+
+/* HEAT SCORES */
+.heat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.heat-card{background:var(--card);border:1px solid var(--border);border-top:3px solid var(--hc,var(--border));border-radius:5px;padding:12px 14px;}
+.heat-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;}
+.heat-play{font-size:11.5px;font-weight:700;color:var(--text);line-height:1.3;}
+.heat-score-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex-shrink:0;}
+.heat-score{font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:700;line-height:1;color:var(--hc,var(--muted));}
+.heat-rating{font-family:'IBM Plex Mono',monospace;font-size:7.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--hc,var(--muted));}
+.heat-bar{height:4px;background:var(--border);border-radius:2px;margin-bottom:6px;}
+.heat-fill{height:100%;border-radius:2px;background:var(--hc,var(--accent));width:var(--pct,50%);}
+.heat-deal{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--muted);margin-bottom:6px;}
+.heat-conviction{font-size:10.5px;color:#2d3f5a;line-height:1.5;border-top:1px solid var(--border);padding-top:6px;margin-top:2px;}
+
+/* ACTION SEQUENCE */
+.aseq{display:flex;flex-direction:column;gap:0;}
+.aseq-gate{background:#0f1c3a;border:1px solid rgba(168,200,255,0.12);border-left:4px solid var(--accent);border-radius:4px;padding:10px 14px;margin-bottom:12px;display:flex;align-items:flex-start;gap:10px;}
+.aseq-gate-icon{font-family:'IBM Plex Mono',monospace;font-size:8px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#a8c8ff;background:var(--accent);padding:3px 8px;border-radius:2px;white-space:nowrap;flex-shrink:0;margin-top:2px;}
+.aseq-gate-body{flex:1;}
+.aseq-gate-text{font-size:11.5px;color:#c8d8ea;line-height:1.5;font-weight:600;}
+.aseq-gate-sub{font-size:10px;color:#6b8cb8;line-height:1.4;margin-top:3px;}
+.aseq-step{background:var(--card);border:1px solid var(--border);border-radius:4px;margin-bottom:6px;overflow:hidden;display:flex;}
+.aseq-num{font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:700;color:var(--accent);background:var(--surface);border-right:1px solid var(--border);padding:12px 14px;display:flex;align-items:center;justify-content:center;min-width:52px;flex-shrink:0;line-height:1;}
+.aseq-body{flex:1;padding:11px 14px;}
+.aseq-who{font-family:'IBM Plex Mono',monospace;font-size:8px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.aseq-action{font-size:12.5px;font-weight:700;color:var(--text);line-height:1.3;margin-bottom:4px;}
+.aseq-why{font-size:11px;color:var(--muted);line-height:1.5;margin-bottom:7px;}
+.aseq-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
+.aseq-tag{font-family:'IBM Plex Mono',monospace;font-size:7.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:2px 8px;border-radius:2px;white-space:nowrap;}
+.as-now{background:#7f1d1d;color:#fca5a5;}
+.as-week{background:#431407;color:#fdba74;}
+.as-month{background:#0c1a2e;color:#93c5fd;}
+
+/* WIN LIST */
+.win-list{display:flex;flex-direction:column;gap:8px;}
+.win-item{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;}
+.win-num{font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:700;color:var(--accent);line-height:1;flex-shrink:0;min-width:24px;}
+.win-body{}
+.win-title{font-size:12px;font-weight:700;color:var(--text);margin-bottom:3px;line-height:1.3;}
+.win-why{font-size:11px;color:var(--muted);line-height:1.5;}
+
+/* THIS WEEK'S MOVE */
+.move{background:var(--navy);border-radius:5px;padding:16px 20px;margin-top:4px;}
+.move-row{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;}
+.move-row:last-child{margin-bottom:0;}
+.move-lbl{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#fff;background:var(--accent);padding:5px 0;min-width:100px;width:100px;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.move-lbl-warn{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#fff;background:#7f1d1d;padding:5px 0;min-width:100px;width:100px;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.move-text{font-size:12px;color:#c8d8ea;line-height:1.6;}
+.move-track-text{font-size:12px;color:#8a9ab8;font-style:italic;line-height:1.6;border-left:3px solid var(--accent);padding-left:10px;}
+
+/* BRIEF LINK */
+.brief-link-row{margin-top:16px;display:flex;justify-content:flex-end;}
+.brief-link{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:8px 20px;border-radius:3px;}
+.brief-link:hover{background:var(--accent-dk);}
+
+/* SIGNALS */
+.signals{display:flex;flex-direction:column;gap:10px;}
+.signal{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--sc,var(--border));border-radius:4px;padding:12px 14px;}
+.signal-top{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
+.signal-type{font-family:'IBM Plex Mono',monospace;font-size:7.5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:2px 7px;border-radius:2px;color:#fff;background:var(--sc,var(--muted));white-space:nowrap;flex-shrink:0;}
+.signal-ts{font-family:'IBM Plex Mono',monospace;font-size:8.5px;font-weight:600;letter-spacing:0.3px;color:var(--muted);}
+.signal-head{font-size:12px;font-weight:700;color:var(--text);margin-bottom:5px;line-height:1.3;}
+.signal-body{font-size:11px;color:var(--muted);line-height:1.5;margin-bottom:7px;}
+.signal-angle{font-size:11px;color:#1e3a6a;background:#edf3ff;border-left:3px solid var(--accent);padding:6px 10px;border-radius:2px;line-height:1.5;}
+.signal-angle strong{font-weight:700;color:var(--accent);}
+
+/* COMPETITIVE THREATS */
+.threats{display:flex;flex-direction:column;gap:10px;}
+.threat{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--tc2,#7f1d1d);border-radius:4px;padding:12px 14px;}
+.threat-top{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+.threat-name{font-size:13px;font-weight:800;color:var(--text);}
+.threat-level{font-family:'IBM Plex Mono',monospace;font-size:7.5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:2px 8px;border-radius:2px;flex-shrink:0;}
+.tl-active{background:#7f1d1d;color:#fca5a5;}
+.tl-monitor{background:#1c1500;color:#d4a017;}
+.tl-emerging{background:#0c1a2e;color:#93c5fd;}
+.threat-doing{font-size:11px;color:var(--muted);line-height:1.5;margin-bottom:7px;}
+.threat-doing-lbl{font-family:'IBM Plex Mono',monospace;font-size:7.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px;}
+.threat-counter{font-size:11px;color:#166534;background:#dcfce7;border-left:3px solid #166534;padding:6px 10px;border-radius:2px;line-height:1.5;}
+.threat-counter-lbl{font-family:'IBM Plex Mono',monospace;font-size:7.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#166534;display:block;margin-bottom:2px;}
+/* OBJECTION HANDLER */
+.obj-list{display:flex;flex-direction:column;gap:10px;}
+.obj-card{background:var(--card);border:1px solid var(--border);border-radius:4px;overflow:hidden;}
+.obj-q{padding:10px 14px 8px;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:flex-start;}
+.obj-q-icon{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:2px;background:#1c1500;color:#d4a017;white-space:nowrap;flex-shrink:0;margin-top:1px;}
+.obj-q-text{font-size:12px;font-weight:700;color:var(--text);line-height:1.4;font-style:italic;}
+.obj-a{padding:8px 14px 10px;background:var(--surface);}
+.obj-a-lbl{font-family:'IBM Plex Mono',monospace;font-size:7.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:4px;}
+.obj-a-text{font-size:11px;color:#2d3f5a;line-height:1.5;margin-bottom:6px;}
+.obj-kill{font-size:11px;font-weight:700;color:#fff;background:var(--navy);border-left:3px solid var(--accent);padding:5px 10px;border-radius:2px;line-height:1.4;}
+.obj-kill-lbl{font-family:'IBM Plex Mono',monospace;font-size:7px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#a8c8ff;display:block;margin-bottom:2px;}
+/* BETS */
+.bets-grid{display:flex;flex-direction:column;gap:10px;}
+.bet-card{border-radius:5px;padding:14px 16px;border:1px solid var(--border);border-left:4px solid var(--bc,var(--accent));background:var(--bs,var(--card));}
+.bet-tag{font-family:'IBM Plex Mono',monospace;font-size:8px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--bc,var(--accent));margin-bottom:6px;}
+.bet-play{font-size:13px;font-weight:800;color:var(--text);line-height:1.3;margin-bottom:8px;}
+.bet-why{font-size:11.5px;color:#2d3f5a;line-height:1.6;margin-bottom:8px;}
+.bet-size{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--muted);display:inline-block;background:var(--surface);border:1px solid var(--border);padding:3px 10px;border-radius:3px;}
+/* DISPLACEMENT MAP */
+.disp-table{width:100%;border-collapse:collapse;font-size:11px;}
+.disp-table thead tr{border-bottom:2px solid var(--border);}
+.disp-table th{font-family:'IBM Plex Mono',monospace;font-size:8px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);padding:6px 10px;text-align:left;background:var(--surface);}
+.disp-table tbody tr{border-bottom:1px solid var(--border);}
+.disp-table tbody tr:last-child{border-bottom:none;}
+.disp-table td{padding:10px;vertical-align:top;background:var(--card);}
+.disp-num{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:700;color:var(--accent);}
+.disp-inc{font-size:12px;font-weight:700;color:var(--text);margin-bottom:3px;line-height:1.3;}
+.disp-window{font-size:10.5px;color:#1e3a6a;background:#edf3ff;border-left:3px solid var(--accent);padding:5px 9px;border-radius:2px;line-height:1.5;}
+.disp-window-lbl{font-family:'IBM Plex Mono',monospace;font-size:7.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--accent);display:inline-block;margin-right:6px;}
+.disp-arrow{font-size:18px;color:var(--muted);text-align:center;padding:10px 6px;vertical-align:middle;}
+.disp-ibm{font-size:12px;font-weight:700;color:var(--navy);margin-bottom:4px;line-height:1.3;}
+.disp-score-col{text-align:right;min-width:80px;vertical-align:middle;}
+.disp-score{font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:700;line-height:1;display:block;margin-bottom:3px;}
+.disp-deal{font-family:'IBM Plex Mono',monospace;font-size:8.5px;color:var(--muted);white-space:nowrap;margin-bottom:5px;display:block;}
+.disp-bar{height:5px;background:var(--border);border-radius:3px;width:72px;margin-left:auto;}
+.disp-bar-fill{height:100%;border-radius:3px;background:currentColor;width:var(--pct,50%);}
+@media(max-width:900px){
+  .p3-shell{grid-template-columns:1fr;}
+  .rail{height:auto;max-height:260px;}
+  .heat-grid{grid-template-columns:1fr 1fr;}
+  .saas-tx-grid{grid-template-columns:1fr;}
+  .saas-tx-cell{border-right:none;border-bottom:1px solid var(--border);}
+  .saas-tx-cell:last-child{border-bottom:none;}
+}
+@media(max-width:600px){
+  .acct-vitals{display:grid;grid-template-columns:1fr 1fr;}
+  .vital{border-bottom:1px solid var(--border);}
+  .vital:nth-child(2n){border-right:none;}
+  .vital:nth-last-child(-n+2){border-bottom:none;}
+  .heat-grid{grid-template-columns:1fr;}
+}
+
+/* TOPNAV */
+.topnav{position:sticky;top:0;z-index:300;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);border-top:3px solid #0F62FE;border-bottom:1px solid #DDE1EC;height:51px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;}
+.tn-left{display:flex;align-items:center;gap:12px;flex-shrink:0;}
+.tn-ibm{font-family:'IBM Plex Sans',-apple-system,sans-serif;font-size:20px;font-weight:700;color:#0F62FE;letter-spacing:-.5px;}
+.tn-div{width:1px;height:18px;background:#C8CEDD;}
+.tn-title{font-family:'IBM Plex Sans',-apple-system,sans-serif;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#6B779A;}
+.tn-badge{font-family:'IBM Plex Sans',-apple-system,sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:#0F62FE;color:#fff;padding:2px 10px;border-radius:20px;}
+.tn-links{display:flex;align-items:center;gap:0;overflow-x:auto;scrollbar-width:none;}
+.tn-links::-webkit-scrollbar{display:none;}
+.tn-links a{font-family:'IBM Plex Sans',-apple-system,sans-serif;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#6B779A;padding:6px 14px;border-bottom:2px solid transparent;white-space:nowrap;transition:color .12s;}
+.tn-links a:hover{color:#0043CE;text-decoration:none;}
+.tn-links a.active{color:#0F62FE;border-bottom-color:#0F62FE;background:rgba(15,98,254,.08);}
+.tn-sep{color:#C8CEDD;padding:0 4px;user-select:none;}
+.tn-right{font-family:'IBM Plex Sans',-apple-system,sans-serif;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#6B779A;white-space:nowrap;flex-shrink:0;}
+
+</style>
+<style id="nav-unify">
+.topnav{position:sticky;top:0;z-index:400;box-sizing:border-box;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);border-top:3px solid #0F62FE;border-bottom:1px solid #DDE1EC;height:48px;padding:0 24px;gap:16px;display:flex;align-items:center;justify-content:space-between;}
+.topnav .tn-left{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.topnav .tn-ibm{font-family:'IBM Plex Sans',-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:20px;font-weight:700;color:#0F62FE;letter-spacing:-.5px;}
+.topnav .tn-div{width:1px;height:18px;background:#C8CEDD;}
+.topnav .tn-title{font-family:'IBM Plex Sans',-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#6B779A;}
+.topnav .tn-badge{font-family:'IBM Plex Sans',-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:#0F62FE;color:#fff;padding:2px 10px;border-radius:20px;}
+.topnav .tn-links{display:flex;align-items:center;gap:0;overflow-x:auto;scrollbar-width:none;min-width:0;}
+.topnav .tn-links::-webkit-scrollbar{display:none;}
+.topnav .tn-links a{font-family:'IBM Plex Sans',-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:9.5px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:#6B779A;padding:6px 8px;border-bottom:2px solid transparent;white-space:nowrap;text-decoration:none;transition:color .12s;}
+.topnav .tn-links a:hover{color:#0043CE;text-decoration:none;}
+.topnav .tn-links a.active{color:#0F62FE;border-bottom-color:#0F62FE;background:rgba(15,98,254,.08);}
+.topnav .tn-links a.soon{opacity:.4;pointer-events:none;cursor:default;}
+.topnav .tn-sep{color:#C8CEDD;padding:0 1px;user-select:none;}
+.topnav .tn-sep.tn-grp{padding:0 8px;}
+.topnav .tn-right{display:none;}
+@media(max-width:1100px){.topnav{padding:0 14px;}.topnav .tn-title{display:none;}}
+</style>
+</head>
+<body>
+
+<!-- ── TOP NAV ── -->
+<nav class="topnav">
+  <div class="tn-left">
+    <span class="tn-ibm">IBM</span>
+    <span class="tn-div"></span>
+    <span class="tn-title">SS&amp;C Account Newsletter</span>
+    <span class="tn-badge">Edition 2</span>
+  </div>
+  <div class="tn-links">
+    <a href="ssc-technologies-account-newsletter-2026-12-14.html">One-Pager</a>
+    <span class="tn-sep">·</span>
+    <a href="ed2-phase1.html">Phase 1 · Radar</a>
+    <span class="tn-sep">·</span>
+    <a href="ed2-phase2.html">Phase 2 · Intel</a>
+    <span class="tn-sep">·</span>
+    <a href="ed2-phase2.html#timeline">Timeline</a>
+    <span class="tn-sep">·</span>
+    <a href="ed2-phase3.html" class="active">Phase 3 · Accounts</a>
+    <span class="tn-sep">·</span>
+    <a href="ed2-phase4.html">Phase 4 · Contacts</a>
+  </div>
+  <div class="tn-right">Dec 14, 2026 · Standalone account</div>
+</nav>
+
+<div class="mock-banner">
+  <span class="mock-banner-lbl">Edition 2</span>
+  <span class="mock-banner-txt">Phase 3 — My Accounts · Dec 14, 2026 · SS&amp;C Technologies and its 6 business units · SaaS &amp; Transaction plays · Heat scores are estimates, not validated with SS&amp;C · Business-unit rows carry the Nov 23 read unless a December signal is shown</span>
+</div>
+
+<div class="p3-shell">
+
+  <div class="rail">
+    <div class="rail-hdr">
+      <div class="rail-title">My Accounts</div>
+      <div class="filter-zone-lbl">View</div>
+      <div class="filter-row">
+        <span class="fp on" onclick="setFilter(this,'all')">All</span>
+        <span class="fp" onclick="setFilter(this,'parent')">Parent</span>
+        <span class="fp" onclick="setFilter(this,'unit')">Business units</span>
+      </div>
+    </div>
+    <div class="rail-body" id="rail-body"></div>
+  </div>
+
+  <div class="detail" id="detail-panel">
+    <div class="detail-empty">← Select an account to open its brief</div>
+  </div>
+
+</div>
+
+<script>
+/* ── ACCOUNT DATA ── */
+const ACCOUNTS = [
+  {id:"ssc", name:"SS&C Technologies", urg:'engage', kind:'parent', hook:"Q3 reported Oct 22 (53 days ago); financing closed Nov 6 (38 days); WorkHQ 20+ customers Dec 10 (4 days ago); 1,100+ internal agentic workflows", brands:['dai','auto']},
+  {id:"globeop", name:"GlobeOp", urg:'engage', kind:'unit', hook:"about 28% of revenue; Toroa Fund win Nov 30 (14 days ago); tenth month of hedge fund inflows Dec 11 (3 days ago)", brands:['dai']},
+  {id:"gids", name:"GIDS", urg:'standby', kind:'unit', hook:"about 26% of revenue; Thailand registry licence Dec 2 (12 days ago); Capital Group Blue Sky Oct 27 (48 days ago); segment mapping not confirmed", brands:['dai']},
+  {id:"wit", name:"WIT (Advent, Eze, ALPS)", urg:'standby', kind:'unit', hook:"about 24% of revenue; Black Diamond sponsored model program Dec 9 (5 days ago); growth slowed from nearly 10% in Q2", brands:['dai']},
+  {id:"intralinks", name:"Intralinks", urg:'standby', kind:'unit', hook:"about 9% of revenue; LP survey Nov 5 (39 days ago); no segment growth figure retrieved", brands:['dai']},
+  {id:"iaa", name:"Intelligent Automation & Analytics", urg:'engage', kind:'unit', hook:"about 9% of revenue; organic growth −4.5% in Q3; WorkHQ 20+ customers and FedRAMP Class D Dec 10 (4 days ago)", brands:['dai','auto']},
+  {id:"health", name:"SS&C Health", urg:'standby', kind:'unit', hook:"about 4% of revenue; no Q3 figure retrieved", brands:['dai']}
+];
+const URG = {strike:{l:'Strike',c:'u-strike'}, engage:{l:'Engage',c:'u-engage'}, standby:{l:'Standby',c:'u-standby'}};
+const BR  = {dai:{l:'D&AI',c:'rb-dai'}, auto:{l:'Auto',c:'rb-auto'}};
+const UCOL = {Engage:'background:#431407;color:#fdba74;', Standby:'background:#0c1a2e;color:#93c5fd;'};
+
+function makeCard(a){
+  const d = document.createElement('div');
+  d.className = 'ra'; d.setAttribute('data-id', a.id);
+  d.onclick = function(){ selectAccount(a.id, this); };
+  const brandsHtml = a.brands.map(b=>`<span class="rb ${BR[b].c}">${BR[b].l}</span>`).join('');
+  d.innerHTML = `<div class="ra-top"><div class="ra-name">${a.name}</div><span class="ra-urg ${URG[a.urg].c}">${URG[a.urg].l}</span></div><div class="ra-hook">${a.hook}</div><div class="ra-brands">${brandsHtml}</div>`;
+  return d;
+}
+
+function buildRail(filter){
+  const body = document.getElementById('rail-body');
+  body.innerHTML = '';
+  const groups = [
+    {key:'parent', label:'Parent company'},
+    {key:'unit', label:'Business units (approximate revenue mix)'}
+  ];
+  groups.forEach(g => {
+    if(filter !== 'all' && filter !== g.key) return;
+    const list = ACCOUNTS.filter(a => a.kind === g.key);
+    const cl = document.createElement('div'); cl.className = 'cluster';
+    cl.innerHTML = `<div class="cluster-hdr"><span class="cluster-lbl">${g.label}</span><span class="cluster-ct">${list.length}</span></div>`;
+    const wrap = document.createElement('div');
+    list.forEach(a => wrap.appendChild(makeCard(a)));
+    cl.appendChild(wrap); body.appendChild(cl);
+  });
+}
+
+function setFilter(el,f){
+  document.querySelectorAll('.fp').forEach(p=>p.classList.remove('on'));
+  el.classList.add('on'); buildRail(f);
+  const dp=document.getElementById('detail-panel');
+  const aid=dp.getAttribute('data-active');
+  if(aid){const c=document.querySelector(`.ra[data-id="${aid}"]`);if(c)c.classList.add('on');}
+}
+
+function selectAccount(id,el){
+  document.querySelectorAll('.ra').forEach(c=>c.classList.remove('on'));
+  if(el)el.classList.add('on');
+  const dp=document.getElementById('detail-panel');
+  dp.setAttribute('data-active',id);
+  if(PANELS[id]){dp.innerHTML=PANELS[id];dp.scrollTop=0;}
+}
+
+/* ── PANEL BUILDER ── */
+function rating(s){ return s>=89 ? ['Critical','#b91c1c'] : s>=76 ? ['Hot','#c2560c'] : ['Warm','#1d4ed8']; }
+function panel(p){
+  const E = ENRICH[p.id] || {};
+  const secHdr = t => `<div class="sec"><span class="sec-lbl">${t}</span><div class="sec-line"></div></div>`;
+  let extra = '';
+  if(E.signals) extra += secHdr("What's Moving") + '<div class="signals">' + E.signals.map(s => `<div class="signal" style="--sc:${s[0]};"><div class="signal-top"><span class="signal-type">${s[1]}</span><span class="signal-ts">${s[2]}</span></div><div class="signal-head">${s[3]}</div><div class="signal-body">${s[4]}</div><div class="signal-angle"><strong>IBM angle:</strong> ${s[5]}</div></div>`).join('') + '</div>';
+  if(E.roles) extra += secHdr('Who to Reach (Job Titles Only)') + '<div class="win-list">' + E.roles.map((r,i) => `<div class="win-item"><div class="win-num">${i+1}</div><div class="win-body"><div class="win-title">${r[0]}</div><div class="win-why"><strong>${r[1]}</strong> — ${r[2]}</div></div></div>`).join('') + '</div><div class="win-why" style="margin-top:8px;">Titles come from the Sales Navigator read on Nov 23, 2026, which was not repeated for Edition 2. Named people, CRM status and profile links are in <a href="ed2-phase4.html" style="color:var(--accent);font-weight:700;">Phase 4 · Contacts</a>. ' + (E.rolesNote||'') + '</div>';
+  if(E.threats) extra += secHdr('Competitive Watch') + '<div class="threats">' + E.threats.map(t => `<div class="threat" style="--tc2:${t[1]};"><div class="threat-top"><div class="threat-name">${t[0]}</div><span class="threat-level ${t[2]}">${t[3]}</span></div><div class="threat-doing"><span class="threat-doing-lbl">What it is</span>${t[4]}</div><div class="threat-counter"><span class="threat-counter-lbl">IBM counter</span>${t[5]}</div></div>`).join('') + '</div>';
+  if(E.objections) extra += secHdr('Likely Objections') + '<div class="obj-list">' + E.objections.map(o => `<div class="obj-card"><div class="obj-q"><span class="obj-q-icon">Pushback</span><div class="obj-q-text">&quot;${o[0]}&quot;</div></div><div class="obj-a"><span class="obj-a-lbl">Answer</span><div class="obj-a-text">${o[1]}</div><div class="obj-kill"><span class="obj-kill-lbl">Close with</span>${o[2]}</div></div></div>`).join('') + '</div>';
+  if(E.seq) extra += secHdr(E.seqTitle || 'Next 30 Days') + '<div class="aseq">' + (E.gate ? `<div class="aseq-gate"><span class="aseq-gate-icon">Gate</span><div class="aseq-gate-body"><div class="aseq-gate-text">${E.gate[0]}</div><div class="aseq-gate-sub">${E.gate[1]}</div></div></div>` : '') + E.seq.map((s,i) => `<div class="aseq-step"><div class="aseq-num">${i+1}</div><div class="aseq-body"><div class="aseq-who">${s[0]}</div><div class="aseq-action">${s[1]}</div><div class="aseq-why">${s[2]}</div><div class="aseq-meta"><span class="aseq-tag ${s[3]}">${s[4]}</span></div></div></div>`).join('') + '</div>';
+  else if(E.gate) extra += secHdr(E.seqTitle || 'Next 30 Days') + `<div class="aseq"><div class="aseq-gate"><span class="aseq-gate-icon">Gate</span><div class="aseq-gate-body"><div class="aseq-gate-text">${E.gate[0]}</div><div class="aseq-gate-sub">${E.gate[1]}</div></div></div></div>`;
+  const heat = p.heat.map(h => {
+    const r = rating(h[1]);
+    return `<div class="heat-card" style="--hc:${r[1]};"><div class="heat-top"><div class="heat-play">${h[0]}</div><div class="heat-score-wrap"><div class="heat-score">${h[1]}</div><div class="heat-rating">${r[0]}</div></div></div><div class="heat-bar"><div class="heat-fill" style="--pct:${h[1]}%;"></div></div><div class="heat-deal">${h[2]}</div><div class="heat-conviction">${h[3]}</div></div>`;
+  }).join('');
+  const badges = p.brands.map(b=>`<span class="acct-badge ${BR[b].c}">${b==='dai'?'Data &amp; AI':'Automation'}</span>`).join('');
+  const vit = p.vitals.map(v=>`<div class="vital"><div class="vital-lbl">${v[0]}</div><div class="vital-val">${v[1]}</div><div class="vital-sub">${v[2]}</div></div>`).join('');
+  return `
+<div class="acct-hdr">
+  <div class="acct-hdr-top">
+    <div class="acct-logo-cell"><img src="assets/logos/ssc.png" alt="SS&amp;C" onerror="this.style.display='none'"></div>
+    <div class="acct-title">
+      <div class="acct-eyebrow">SS&amp;C Account Newsletter · Dec 14, 2026 · Edition 2 · ${p.eyebrow}</div>
+      <div class="acct-name">${p.name}</div>
+      <div class="acct-meta">${p.meta}</div>
+    </div>
+  </div>
+  <div class="acct-hdr-bottom">
+    <span class="acct-urg" style="${UCOL[p.tier]}">● ${p.tier}</span>
+    ${badges}
+  </div>
+  <div class="acct-vitals">${vit}</div>
+  <div class="acct-thesis">
+    ${p.thesis}
+    <span class="thesis-angle">IBM's opener: &quot;${p.opener}&quot;</span>
+  </div>
+</div>
+<div class="detail-body">
+  <div class="sec"><span class="sec-lbl">IBM Play Heat Scores (estimates)</span><div class="sec-line"></div></div>
+  <div class="heat-grid">${heat}</div>
+  ${extra}
+  <div class="sec"><span class="sec-lbl">This Week's Move</span><div class="sec-line"></div></div>
+  <div class="move">
+    <div class="move-row"><span class="move-lbl-warn">Now</span><div class="move-text">${p.now}</div></div>
+    <div class="move-row"><span class="move-lbl">Sell</span><div class="move-text">${p.sell}</div></div>
+    <div class="move-row"><span class="move-lbl">Motion</span><div class="move-track-text">&quot;${p.opener}&quot;</div></div>
+  </div>
+  <div class="brief-link-row"><a href="ed2-phase2.html#ssc" class="brief-link">→ Full Intel Brief (Phase 2)</a></div>
+</div>`;
+}
+
+/* ── ENRICHMENT: signals, roles (titles only), competitive watch, objections, 30-day sequence ── */
+const ENRICH = {
+ssc:{
+  signals:[
+    ['#b91c1c','Financial','Nov 6 close; 8-K Nov 9 (38 and 35 days ago)',`Refinancing closed larger than first reported`,`$1.2B of 2.75% converts due 2031, a $750M Term B-8, a $240M Term A-9 and a $400M revolver upsize, aimed at the $2.0B of 5.500% notes due Sep 30, 2027 (290 days). Redemption is not confirmed, and terms come from third-party filing summaries, not the exhibits. Net leverage was 2.63x at Q3.`,`The close is behind us, so the open question is whether the 2027 notes were redeemed. Use run-cost relief as the topic; keep the ask small and low-cost.`],
+    ['#0f62fe','AI','Dec 10 (4 days ago)',`WorkHQ: 20+ organizations; FedRAMP Class D; 1,100+ internal workflows`,`SS&amp;C said 20+ organizations across four regions selected WorkHQ, that WorkHQ and AI Gateway are FedRAMP Class D certified, and that it runs 1,100+ agentic workflows, 200+ agents and 70 digital workers internally (1,100+ and 60+ on the Q3 call). Customers are not named. Its own Oct 14 survey (61 days ago) found only 43% of 148 leaders apply AI governance consistently.`,`Quote their numbers back and ask how the internal record is kept. It lets IBM open on their own data, not a claim.`],
+    ['#006e2e','Wins','Nov 30 to Dec 9 (14 to 5 days ago)',`Toroa Fund, a Thailand registry licence and a Black Diamond program`,`Toroa Fund (New Zealand private credit) chose GlobeOp on Nov 30; SS&amp;C FinTech Services (Thailand) received an SEC licence for transfer agency and unit registry on Dec 2; Black Diamond launched a sponsored model program on Dec 9.`,`New regulated footprints mean new data and controls to stand up. A reason to ask how onboarding is traced and governed.`],
+    ['#006e2e','Hiring','Sales Navigator, Nov 23',`Account shows "Hiring on LinkedIn" and 19 senior leadership hires`,`Also flagged: high buyer intent, and the account is In CRM. Which roles were posted was not opened, so the type of hire is not verified. AI governance titles do exist in the people search (see Phase 4).`,`New leaders often review vendors in their first year. Confirm which senior hires are in technology, data or risk before using this.`]
+  ],
+  roles:[
+    ['Chief Information Officer','Sponsor','Group-level technology owner. Best persona match for a governance and platform sponsor.'],
+    ['Global Chief Information Security Officer','Control owner','Owns agent access, audit and risk. Likely to ask about independence from the product.'],
+    ['Director, AI Product Management and AI Governance Chair','Champion','Chairs internal AI governance. Closest title to the watsonx.governance buyer.'],
+    ['Associate Director, AI &amp; Data Governance','Champion','Runs data and AI governance day to day. A natural lineage ally.'],
+    ['Head of Enterprise &amp; Solutions Architecture','Technical gate','Decides where governance and lineage tooling fit in the stack.']
+  ],
+  rolesNote:`No group-level Chief Technology Officer or Chief AI Officer surfaced on page 1 of the searches (not publicly verified).`,
+  threats:[
+    ['SS&amp;C AI Gateway and WorkHQ','#7f1d1d','tl-active','Active',`SS&amp;C's own governance layer inside WorkHQ, launched late April (Apr 28–29, 229 days ago); 20+ customers announced Dec 10. Expect to be asked why SS&amp;C would buy what it sells.`,`Position IBM as the independent record across model providers and systems outside WorkHQ. Never as a replacement.`],
+    ['Governance features inside cloud AI platforms','#d4a017','tl-monitor','Monitor',`A typical alternative at large firms. Not confirmed in SS&amp;C's stack; treat as a question to ask.`,`Ask which model providers the 1,100+ workflows use. More than one provider makes a single independent record worth having.`]
+  ],
+  objections:[
+    ['We sell AI governance to clients. Why would we buy it?',`Your product governs client agents on WorkHQ. The internal question is different: one record across the providers and systems you run yourselves, including those outside WorkHQ.`,`Which record would you show your own auditor today for the 1,100+ internal workflows?`],
+    ['Budget is going to the refinancing and debt paydown.',`The refinancing is a treasury matter and the plays here are estimates of $200K–$450K/yr, small against roughly $107M of net interest a quarter. Offer a small scoped start, not a programme.`,`Can we scope a 30-day proof on one workflow family and decide after?`]
+  ],
+  seqTitle:'Next 30 Days (Dec 14 to Jan 13)',
+  gate:['Check the IBM install base and the CRM history first','The account is In CRM and no IBM relationship was found publicly. Read the CRM notes before anyone reaches out. Nothing below has been sent. The Nov 23 Sales Navigator read has not been repeated.'],
+  seq:[
+    ['Seller','Read the CRM record and confirm the owner','Year-end is close, so use this week for desk work and the install-base check.','as-now','This week'],
+    ['Seller','Open the TeamLink panel for the CIO and the Global CISO','Both showed 11 TeamLink paths on Nov 23. Re-read the counts and see who the paths run through; the people were not opened.','as-week','By Dec 18 (4 days)'],
+    ['Seller','First touch to the AI governance owner or the CIO via the best path','Open on the Dec 10 numbers: 20+ WorkHQ customers and 1,100+ internal workflows. One question, no pitch.','as-week','By Dec 23 (9 days)'],
+    ['Seller + specialist','Offer a 30-minute working session on an internal agent record','Bring the AI Gateway answer prepared (see Competitive Watch).','as-month','By Jan 8 (25 days)'],
+    ['Seller','Follow up after the January GlobeOp indices and before Q4 results','Indices are due Jan 14 (31 days). Q4 results are estimated Feb 3 or 4 (51–52 days), not confirmed by SS&amp;C.','as-month','By Jan 13 (30 days)']
+  ]
+},
+globeop:{
+  signals:[
+    ['#0f62fe','Win','Nov 30 (14 days ago)',`Toroa Fund (New Zealand) chooses SS&amp;C GlobeOp`,`A Māori-focused private credit fund; one of SS&amp;C's first New Zealand private markets fund administration relationships. The stock closed down 2.3% the next session.`,`A private markets win in a new region. Ask how onboarding and reporting are traced.`],
+    ['#0f62fe','Award','Nov 18 (26 days ago)',`Middle Office Service of the Year, US Private Equity Wire Awards`,`From SS&amp;C's own social post. It points to middle-office volume in private equity.`,`A reason to call. Ask how middle-office data is traced to reports.`],
+    ['#006e2e','Market data','Dec 11 (3 days ago)',`Hedge fund indices: +0.54% in November; tenth month of inflows`,`December capital movement +0.38% (133.76 points, a 12-month high). The Forward Redemption Indicator was published Nov 20 (24 days ago).`,`Data products raise the need to show where each number came from.`],
+    ['#d4a017','Growth','Q3 (reported Oct 22)',`Named with GIDS as a main organic growth driver`,`Management named the unit; a segment growth figure was not retrieved.`,`Growth means onboarding more funds. Ask how long a new fund takes today.`]
+  ],
+  roles:[
+    ['Chief Operating Officer or head of operations for fund administration','Business sponsor','Owns onboarding and service delivery.'],
+    ['Head of Data or Reporting Technology','Technical owner','Owns the reporting data path.']
+  ],
+  rolesNote:`No GlobeOp-specific people were pulled. The Sales Navigator company ID is 8960; search it before outreach.`,
+  objections:[
+    ['Our clients already get audited reports.',`Reports are only one side. Lineage shows the path from source to report in minutes, which shortens onboarding and audit requests.`,`How long does a client's data question take to answer today?`]
+  ],
+  seqTitle:'Next 30 Days',
+  gate:['Hold until the parent conversation opens','Use the Nov 18 award only as a reason to call. Search the GlobeOp company page (ID 8960) for operations and data titles first.']
+},
+gids:{
+  signals:[
+    ['#0f62fe','Win','Oct 27 (48 days ago)',`Capital Group expands to Blue Sky Administration`,`The fifth major asset manager this year, on a relationship of over 40 years. Which unit books it is not confirmed.`,`Check that Blue Sky sits in GIDS before using it as a hook.`],
+    ['#006e2e','Win','Oct 13 (62 days ago)',`Thornburg selects SS&amp;C for its ETF share class structure`,`A further asset-manager win in the same segment.`,`More managers means more investor data on shared platforms.`]
+  ],
+  roles:[
+    ['Chief Operating Officer, Retirement Solutions','Business sponsor','A retirement-business operations title seen in Sales Navigator.'],
+    ['President, Retirement Solutions','Executive','Seen in an earlier search; profile link not captured.'],
+    ['Director, Infrastructure Architecture and Planning (IFDS Technology)','Technical','A technology title seen under the IFDS entity.']
+  ],
+  rolesNote:`Related entities appeared in results (DST Systems, IFDS, Boston Financial Data Services); their mapping to GIDS is not confirmed.`,
+  objections:[
+    ['Our transfer agency platforms are stable. We do not need a lineage tool.',`Stability is not the issue. New regulatory work such as Blue Sky needs a provable data trail per filing.`,`Can you show which data fed one filing without a manual search?`]
+  ],
+  seqTitle:'Next 30 Days',
+  gate:['Hold until the parent conversation opens','Confirm the segment mapping of Capital Group and Blue Sky against the Q3 slides first.']
+},
+wit:{
+  signals:[
+    ['#d4a017','Growth','Q3 (reported Oct 22)',`Growth slowed from nearly 10% in Q2`,`Management ties it to a large multi-year renewal booked in the prior quarter under revenue-recognition rules, and says demand is high.`,`Do not lead with the slowdown. It is a timing comparison, not a pain point.`],
+    ['#0f62fe','Product','Ongoing',`Advent, Eze and ALPS serve wealth and investment firms`,`Clients in these products increasingly expect records of AI advice. The unit's own AI plans were not verified.`,`Ask how AI features are recorded for clients.`]
+  ],
+  roles:[
+    ['Division Chief Information Security Officer, WIT','Control owner','Owns security for the division. Seen in Sales Navigator.'],
+    ['Head of Product for Advent or Eze','Product sponsor','Not pulled yet; Advent company ID is 4859.']
+  ],
+  rolesNote:`Only one WIT-specific title was read. Search the Advent page (ID 4859) for product and engineering titles.`,
+  objections:[
+    ['Our clients have not asked for AI records.',`Not yet is not the same as never. Records are cheaper to build in from the start than after a client asks.`,`When the first client audit asks, what would you hand them?`]
+  ],
+  seqTitle:'Next 30 Days',
+  gate:['Hold until the parent conversation opens','No dated event is coming. Revisit after the Q4 results date is announced.']
+},
+intralinks:{
+  signals:[
+    ['#0f62fe','Content','Nov 5 (39 days ago)',`LP survey with Reuters Insights, 400 respondents`,`Content marketing from the unit. It is a conversation point, not a buying event.`,`Use it to open, not to sell.`],
+    ['#006e2e','Content','Oct 15 (60 days ago)',`Private equity due-diligence report`,`Earlier content in the same series.`,`Shows continued focus on deal activity.`],
+    ['#d4a017','Product','ssctech.com homepage',`DealCentre AI listed`,`AI is reading documents in deal rooms. How it is built was not verified.`,`This is where an AI record question lands.`]
+  ],
+  roles:[
+    ['Chief Product Officer or head of product for DealCentre AI','Product sponsor','Not pulled yet.'],
+    ['Head of Information Security for the unit','Control owner','Confidential deal documents raise the bar.']
+  ],
+  rolesNote:`No Intralinks-specific people were pulled this pass.`,
+  objections:[
+    ['Deal data is confidential; we cannot share details.',`No client data is needed. A governance record logs the AI activity, not the documents.`,`Can the record show what the AI read without storing the content?`]
+  ],
+  seqTitle:'Next 30 Days',
+  gate:['Hold until the parent conversation opens','Check how DealCentre AI is built before drawing any lineage or governance claim.']
+},
+iaa:{
+  signals:[
+    ['#b91c1c','Financial','Q3 (reported Oct 22)',`Organic growth of −4.5%`,`The unit is shrinking while WorkHQ ramps, and it carries the AI story. Other segments' growth was not retrieved, so no comparison is made.`,`Pressure to prove the AI product creates value. Do not use the number as a pitch.`],
+    ['#0f62fe','Product','Apr 28–29 (229 days ago)',`WorkHQ launched with AI Gateway as the governance layer`,`SS&amp;C's agentic automation platform. Launch claims include 23,000+ customers and 4,000+ digital workers.`,`SS&amp;C's own product is also IBM's competitor here. Handle with care.`],
+    ['#006e2e','Compliance','Dec 10 (4 days ago)',`FedRAMP Class D for WorkHQ and AI Gateway; 20+ customers`,`The Dec 10 release says Class D. Edition 1 cited FedRAMP High from a Nov 11 social post; that does not match, so use Class D until SS&amp;C clarifies. Customers are not named.`,`Signals public-sector demand and a higher control bar.`]
+  ],
+  roles:[
+    ['Chief Technology Officer and Co-Head, SS&amp;C Algorithmics','Executive','A business-unit CTO, not group CTO. Seen in Sales Navigator.'],
+    ['Group CIO or Global CISO (parent)','Internal buyer','Sell internal governance through the parent, not this unit.']
+  ],
+  rolesNote:`Blue Prism (ID 138522) has its own company page; no Blue Prism roles were opened.`,
+  threats:[
+    ['WorkHQ and AI Gateway','#7f1d1d','tl-active','Active',`A direct overlap with watsonx Orchestrate and watsonx.governance in the market.`,`Do not pitch this unit. Use IBM only for the independent internal record.`]
+  ],
+  objections:[
+    ['You compete with us. Why should we talk?',`Agreed on the market. The conversation is with the internal teams about SS&amp;C's own agents, not about WorkHQ.`,`Who inside SS&amp;C owns the record for the internal workflows?`]
+  ],
+  seqTitle:'Next 30 Days',
+  gate:['Do not pitch this unit','Prepare the competitor answer, then route any contact through the parent account.']
+},
+health:{
+  signals:[
+    ['#0f62fe','Product','ssctech.com homepage',`DomaniRx, Johns Hopkins ACG System, Utilization Management and CareAnalyzer HEDIS`,`These handle claims and quality data. No Q3 figure was retrieved for the unit.`,`Health data raises audit questions; any AI use is not confirmed.`],
+    ['#006e2e','Role','Sales Navigator, Nov 23',`A dedicated Chief Health Information Privacy &amp; Security Officer title exists`,`Seen in the people search. It shows a named privacy and security owner for the unit.`,`This is the likeliest first conversation if the parent opens.`]
+  ],
+  roles:[
+    ['Chief Health Information Privacy &amp; Security Officer','Control owner','Privacy and compliance owner for the health business.'],
+    ['Head of Product for claims and quality analytics','Product sponsor','Not pulled yet.']
+  ],
+  rolesNote:`Health is about 4% of revenue; it is a later expansion.`,
+  objections:[
+    ['Our health products are small and regulated; we move slowly.',`Slow is fine. The ask is a record of what AI did on claims data, which regulators will expect.`,`When AI is added, how would you show what it did for one member?`]
+  ],
+  seqTitle:'Next 30 Days',
+  gate:['Hold','Revisit after the parent account is engaged. No dated event is coming.']
+}
+};
+
+const PANELS = {};
+const GAP = 'Not verified: segment growth and any IBM footprint. Confirm against the Q3 slide deck before quoting.';
+
+PANELS['ssc'] = panel({id:'ssc',
+  name:'SS&amp;C Technologies', eyebrow:'Parent company',
+  meta:'NASDAQ: SSNC · Windsor, CT · Q3 adjusted revenue $1,691.1M (+7.8%) · record adjusted EBITDA $674.8M · Q3 reported Oct 22 (53 days ago) · Q4 and full-year results estimated Feb 3 or 4, 2027 (not confirmed by SS&amp;C)',
+  tier:'Engage', brands:['dai','auto'],
+  vitals:[
+    ['Tier','Engage','Financing closed Nov 6 (38 days ago); Q4 results about Feb 3–4 (unconfirmed); no known IBM relationship, so not Strike'],
+    ['Account Owner','Not assigned','In CRM at account level; Sales Navigator showed high buyer intent on Nov 23 (not re-read)'],
+    ['Specialists','Not assigned','Add after the install-base check'],
+    ['Hiring','Hiring on LinkedIn','Sales Navigator flags 19 senior leadership hires; AI governance roles seen as titles only, no postings opened']
+  ],
+  thesis:'SS&amp;C grows on very large service contracts and acquisitions while selling AI governance to its own clients. It needs proof its own 1,100+ agentic workflows are governed, a clean data trail for new clients and acquired companies, and cost control at a 40% margin with about $107M of net interest a quarter. Since Edition 1 it has published WorkHQ and internal-agent numbers, and the stock is about 14% below its Oct 22 close. All of this is a hypothesis to test in discovery.',
+  opener:'You told investors you run 1,100+ agentic workflows on yourselves. How do you record and audit what those agents and models do across the providers you use?',
+  heat:[
+    ['IBM watsonx.governance<br>Internal Agent Record',82,'SaaS: $200K–$450K/yr · Brand: D&amp;AI','SS&amp;C sells AI Gateway, so expect the competitor question; position IBM as the independent record across model providers.'],
+    ['IBM Data Lineage<br>Source-to-Report Trail',76,'Transaction: $600K–$1.5M · Brand: D&amp;AI','Large mandates ($25M–$50M+) and a possible big deal mean new data to onboard and audit. Manta and Knowledge Catalog fit; check existing tools.'],
+    ['IBM Instana, Concert, Turbonomic<br>Run-Cost and Observability',64,'Transaction: $300K–$800K · Brand: Automation','The financing closed Nov 6 and the stock sits about 14% below its Oct 22 close, so cost stays in focus. A later talk behind the governance opener; check existing tooling first.']
+  ],
+  now:'1. Check the IBM install base and read the CRM history; the account is In CRM. 2. Open on the Dec 10 numbers (20+ WorkHQ customers, 1,100+ internal workflows) and the 43% governance finding from SS&amp;C\'s own Oct 14 survey. 3. Aim for a first meeting before Q4 results (estimated Feb 3 or 4, 51–52 days, not confirmed).',
+  sell:'<strong>watsonx.governance</strong> — annual subscription. A list of every internal model and agent plus a record of what it did. Add data lineage after.'
+});
+
+PANELS['globeop'] = panel({id:'globeop',
+  name:'GlobeOp', eyebrow:'Business unit · about 28% of revenue',
+  meta:'Hedge fund, private markets, registered services and retail alternatives administration · Middle Office Service of the Year, US Private Equity Wire Awards (Nov 18, 26 days ago) · Hedge fund indices Nov 12 (32 days ago), Forward Redemption Indicator Nov 20 (24 days ago)',
+  tier:'Engage', brands:['dai'],
+  vitals:[
+    ['Tier','Engage','Named with GIDS as a main organic growth driver in Q3; segment growth figure not retrieved'],
+    ['Account Owner','Not assigned','Parent is In CRM; no unit-level record checked'],
+    ['Specialists','Not assigned','—'],
+    ['Hiring','Parent hiring on LinkedIn','No unit-level roles opened; see Who to Reach']
+  ],
+  thesis:'GlobeOp runs fund administration for hedge funds and private markets, where every reported number must trace back to source data. Growth means onboarding new funds faster without errors. IBM data lineage is the lead idea; it is a hypothesis, not a known need.',
+  opener:'As GlobeOp adds funds and private markets mandates, how do you show a client where each reported number came from, and how long does onboarding a new fund take?',
+  heat:[
+    ['IBM Data Lineage<br>Fund Reporting Trail',78,'Transaction: $500K–$1.2M · Brand: D&amp;AI','Administration and middle-office work depend on trusted data. Confirm current data tooling first.'],
+    ['IBM watsonx.governance<br>AI in Fund Operations',66,'SaaS: $150K–$300K/yr · Brand: D&amp;AI','Rules and records for any AI used in reconciliation and reporting. Depends on how much AI GlobeOp uses today.'],
+    ['IBM Instana<br>Platform Observability',58,'SaaS: $120K–$250K/yr · Brand: Automation','Monitoring for shared administration platforms. Weakest fit until the existing tools are known.']
+  ],
+  now:'1. Confirm which data and reporting tools GlobeOp uses. 2. Use the Toroa win (Nov 30), the Nov 18 award and the Dec 11 indices as reasons to call; the next indices are due Jan 14. 3. ' + GAP,
+  sell:'<strong>Data lineage</strong> — a transaction around fund reporting and onboarding of new funds.'
+});
+
+PANELS['gids'] = panel({id:'gids',
+  name:'Global Investor &amp; Distribution Solutions (GIDS)', eyebrow:'Business unit · about 26% of revenue',
+  meta:'Transfer agency, fund servicing and retirement · Capital Group expanded to Blue Sky Administration Oct 27 (48 days ago; the fifth major asset manager this year; the segment mapping is not confirmed) · Thornburg ETF share class win Oct 13 (62 days ago)',
+  tier:'Standby', brands:['dai'],
+  vitals:[
+    ['Tier','Standby','Strong Q3 per management, but no dated event ahead and no segment figure retrieved'],
+    ['Account Owner','Not assigned','Parent is In CRM; no unit-level record checked'],
+    ['Specialists','Not assigned','—'],
+    ['Hiring','Parent hiring on LinkedIn','No unit-level roles opened; see Who to Reach']
+  ],
+  thesis:'GIDS serves large asset managers over decades (Capital Group has used SS&amp;C for over 40 years). New regulatory and distribution services mean more investor data flowing through shared platforms. A lineage and governance conversation is possible but unproven.',
+  opener:'With Blue Sky and share class work for large managers growing, how do you prove to a client which data fed each regulatory filing?',
+  heat:[
+    ['IBM Data Lineage<br>Regulatory Filing Trail',72,'Transaction: $400K–$1.0M · Brand: D&amp;AI','Blue Sky compliance and distribution reporting rely on accurate investor data. Hypothesis only.'],
+    ['IBM watsonx.governance<br>AI in Servicing',60,'SaaS: $120K–$250K/yr · Brand: D&amp;AI','Depends on where AI is used in transfer agency; not established.'],
+    ['IBM Concert<br>Platform Resilience',55,'Transaction: $250K–$600K · Brand: Automation','Resilience for shared servicing platforms; check hosting first.']
+  ],
+  now:'1. Check whether Capital Group work sits in GIDS before using it as a hook; the Thailand licence (Dec 2) was announced by the GIDS Asia-Pacific head, so it is the cleaner hook. 2. Hold until the parent conversation opens. 3. ' + GAP,
+  sell:'<strong>Data lineage</strong> — start with regulatory filing traceability once the parent account is engaged.'
+});
+
+PANELS['wit'] = panel({id:'wit',
+  name:'Wealth &amp; Investment Technologies (WIT)', eyebrow:'Business unit · about 24% of revenue',
+  meta:'Advent, Eze, ALPS Advisors and others · growth slowed from nearly 10% in Q2; management ties it to a large multi-year renewal booked in the prior quarter under revenue-recognition rules',
+  tier:'Standby', brands:['dai'],
+  vitals:[
+    ['Tier','Standby','Management says demand is high and the slowdown is a comparison effect'],
+    ['Account Owner','Not assigned','Parent is In CRM; no unit-level record checked'],
+    ['Specialists','Not assigned','—'],
+    ['Hiring','Parent hiring on LinkedIn','No unit-level roles opened; see Who to Reach']
+  ],
+  thesis:'WIT sells software and services to wealth managers and investment firms. Its slowdown was a comparison effect, so there is no clear pain to sell against yet. The idea is to support AI features in client products with governance records; unproven.',
+  opener:'As Advent and Eze add AI features for advisers, how do you show clients what each AI feature did and why?',
+  heat:[
+    ['IBM watsonx.governance<br>AI Features in Client Products',64,'SaaS: $150K–$300K/yr · Brand: D&amp;AI','Clients in wealth management will ask for records of AI advice. Hypothesis only.'],
+    ['IBM Data Lineage<br>Portfolio Data Trail',58,'Transaction: $300K–$800K · Brand: D&amp;AI','Trace portfolio and trade data across Advent and Eze. Confirm architecture first.'],
+    ['IBM Instana<br>Product Performance',50,'SaaS: $100K–$200K/yr · Brand: Automation','Monitoring for hosted products; weakest fit without hosting facts.']
+  ],
+  now:'1. Do not lead with the slowdown; management attributes it to timing. The Black Diamond sponsored program (Dec 9) is a product hook. 2. Hold until the parent conversation opens. 3. ' + GAP,
+  sell:'<strong>watsonx.governance</strong> — AI feature records, sold through the parent account.'
+});
+
+PANELS['intralinks'] = panel({id:'intralinks',
+  name:'Intralinks', eyebrow:'Business unit · about 9% of revenue',
+  meta:'Deal rooms and VDRPro · PE due-diligence report Oct 15 (60 days ago) · LP survey with Reuters Insights Nov 5 (39 days ago, 400 respondents) · DealCentre AI on the ssctech.com homepage',
+  tier:'Standby', brands:['dai'],
+  vitals:[
+    ['Tier','Standby','No segment growth figure retrieved; content marketing only, no dated event'],
+    ['Account Owner','Not assigned','Parent is In CRM; no unit-level record checked'],
+    ['Specialists','Not assigned','—'],
+    ['Hiring','Parent hiring on LinkedIn','No unit-level roles opened; see Who to Reach']
+  ],
+  thesis:'Intralinks holds highly sensitive deal documents, and DealCentre AI adds AI to that work. Data-room security and AI governance for client documents is the natural IBM question; it is unproven.',
+  opener:'With AI now reading documents inside deal rooms, how do you record what the AI saw and produced for each deal?',
+  heat:[
+    ['IBM watsonx.governance<br>AI in Deal Rooms',66,'SaaS: $150K–$300K/yr · Brand: D&amp;AI','Records of what AI read and wrote in confidential deals. Depends on how DealCentre AI is built.'],
+    ['IBM Data Lineage<br>Document-to-Insight Trail',52,'Transaction: $250K–$600K · Brand: D&amp;AI','Trace AI outputs back to source documents. Hypothesis only.'],
+    ['IBM Concert<br>Platform Resilience',48,'Transaction: $200K–$500K · Brand: Automation','Availability for deal rooms; check hosting first.']
+  ],
+  now:'1. Use the Nov 5 LP survey as a conversation point only. 2. Hold until the parent conversation opens. 3. ' + GAP,
+  sell:'<strong>watsonx.governance</strong> — AI records for DealCentre AI, sold through the parent account.'
+});
+
+PANELS['iaa'] = panel({id:'iaa',
+  name:'Intelligent Automation &amp; Analytics', eyebrow:'Business unit · about 9% of revenue',
+  meta:'Blue Prism, Regulatory Solutions, Algorithmics · organic growth −4.5% in Q3 · WorkHQ launched Apr 28–29 (229 days ago) · AI Gateway · FedRAMP Class D announced Dec 10 (4 days ago; the FedRAMP High in Edition 1 was from a social post)',
+  tier:'Engage', brands:['dai','auto'],
+  vitals:[
+    ['Tier','Engage','The weakest unit and the one carrying the AI story; it is also SS&amp;C\'s product competitor to IBM'],
+    ['Account Owner','Not assigned','Parent is In CRM; no unit-level record checked'],
+    ['Specialists','Not assigned','—'],
+    ['Hiring','Parent hiring on LinkedIn','No unit-level roles opened; see Who to Reach']
+  ],
+  thesis:'This unit sells the same kind of agent orchestration and AI governance that IBM sells (watsonx Orchestrate, watsonx.governance). Treat it as a competitor in the market and a possible partner only in narrow cases. Sell to SS&amp;C\'s internal teams, not to this unit.',
+  opener:'Your Blue Prism unit sells agent governance to clients. For the 1,100+ agentic workflows you run internally, which independent record do you keep across model providers?',
+  heat:[
+    ['IBM watsonx.governance<br>Independent Internal Record',74,'SaaS: $200K–$400K/yr · Brand: D&amp;AI','Overlaps with AI Gateway, so expect pushback; the angle is independence across providers.'],
+    ['IBM watsonx Orchestrate<br>Competitive Position',50,'SaaS: $150K–$350K/yr · Brand: Automation','Direct competitor to WorkHQ; use only to understand the field, not as a lead.'],
+    ['IBM Data Lineage<br>Agent Output Trail',56,'Transaction: $300K–$700K · Brand: D&amp;AI','Trace agent outputs to source data. Hypothesis only.']
+  ],
+  now:'1. Do not pitch this unit; use it to shape the internal governance conversation. The 20+ customer count (Dec 10) is public, so expect it to come up. 2. Prepare the competitor answer before any meeting. 3. ' + GAP,
+  sell:'<strong>watsonx.governance</strong> — position as the independent internal record, not as a replacement for AI Gateway.'
+});
+
+PANELS['health'] = panel({id:'health',
+  name:'SS&amp;C Health', eyebrow:'Business unit · about 4% of revenue',
+  meta:'DomaniRx, Johns Hopkins ACG System, Utilization Management and CareAnalyzer HEDIS (ssctech.com homepage) · no Q3 figure retrieved',
+  tier:'Standby', brands:['dai'],
+  vitals:[
+    ['Tier','Standby','Smallest unit; no dated event and no figure retrieved'],
+    ['Account Owner','Not assigned','Parent is In CRM; no unit-level record checked'],
+    ['Specialists','Not assigned','—'],
+    ['Hiring','Parent hiring on LinkedIn','No unit-level roles opened; see Who to Reach']
+  ],
+  thesis:'Health products handle patient and claims data, which raises governance and audit questions. The unit is small, so use it only as a later expansion after the parent conversation.',
+  opener:'For health products that use AI on claims and quality data, how do you keep a record of what the model did for each member?',
+  heat:[
+    ['IBM watsonx.governance<br>Health AI Records',58,'SaaS: $100K–$250K/yr · Brand: D&amp;AI','Health data raises audit needs. Depends on AI use in these products.'],
+    ['IBM Data Lineage<br>Claims-to-Report Trail',50,'Transaction: $200K–$500K · Brand: D&amp;AI','Trace quality measures such as HEDIS to source claims. Hypothesis only.'],
+    ['IBM Concert<br>Platform Resilience',42,'Transaction: $150K–$400K · Brand: Automation','Lowest priority; check hosting first.']
+  ],
+  now:'1. Hold. 2. Revisit after the parent account is engaged. 3. ' + GAP,
+  sell:'<strong>watsonx.governance</strong> — a later expansion, sold through the parent account.'
+});
+
+/* init */
+buildRail('all');
+selectAccount('ssc', document.querySelector('.ra[data-id="ssc"]'));
+</script>
+</body>
+</html>

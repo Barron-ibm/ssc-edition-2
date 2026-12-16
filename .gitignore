@@ -1,0 +1,4 @@
+.DS_Store
+# Internal contact/lead files - never commit
+*.xlsx
+*.csv
